@@ -237,7 +237,7 @@
             </div>
             <label class="chk__field chk__field--select${errCls("governorate")}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.4S5 15 5 9.8a7 7 0 0 1 14 0c0 5.2-7 11.6-7 11.6Z"></path><circle cx="12" cy="9.6" r="2.6"></circle></svg>
-              <select id="fGov" required>
+              <select id="fGov" required aria-label="${t("governoratePlaceholder", "Governorate")}">
                 <option value="" disabled ${state.governorate ? "" : "selected"}>${t("governoratePlaceholder", "Governorate")}</option>
                 ${govOptions()
                   .map((g) => `<option value="${g}" ${state.governorate === g ? "selected" : ""}>${govLabel(g)}</option>`)
