@@ -52,6 +52,22 @@ module.exports = async (req, res) => {
       // drag-and-drop order) took up to 10 minutes to show on the shop.
       if (slug || (category && category !== "all") || status === "active") edgeCache(res, 60, 86400);
 
+      // GET /api/products?stock=slug1,slug2 -> live stock for the cart check
+      // (never cached: a sold-out piece must show as sold out right away).
+      if (req.query.stock) {
+        const slugs = String(req.query.stock).split(",").map((s) => s.trim()).filter(Boolean).slice(0, 100);
+        res.setHeader("Cache-Control", "no-store");
+        const rows = slugs.length
+          ? await sql`SELECT slug, stock_qty, variants FROM products WHERE slug = ANY(${slugs}) AND status = 'active'`
+          : [];
+        res.status(200).json(rows.map((p) => ({
+          slug: p.slug,
+          stock_qty: Number(p.stock_qty) || 0,
+          variants: (p.variants || []).map((v) => ({ label: v.label, stock: Number(v.stock) || 0 })),
+        })));
+        return;
+      }
+
       if (slug) {
         const rows = await sql`SELECT * FROM products WHERE slug = ${slug}`;
         if (!rows.length) { res.status(404).json({ error: "Not found" }); return; }

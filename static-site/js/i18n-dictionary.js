@@ -4,6 +4,13 @@
 // by the page/section they belong to; a key only used on one page is fine
 // to keep here too — this file is loaded on every page.
 window.AH_DICTIONARY = {
+  // ---- cart stock limits ----
+  cartOutOfStock: "عذرًا، «{name}» غير متوفر حاليًا",
+  cartMaxReached: "متبقي {n} فقط من «{name}» — وكلها بالفعل في سلتك",
+  cartOnlyLeft: "متبقي {n} فقط من «{name}» — تمت إضافة الكمية المتاحة",
+  cartRemovedSoldOut: "«{name}» نفد من المخزون وتمت إزالته من سلتك",
+  cartReducedTo: "متبقي {n} فقط من «{name}» — تم تعديل الكمية في سلتك",
+  cartStockUpdated: "تم تحديث سلتك — بعض القطع لم تعد متوفرة:",
   introSound: "اضغطي للصوت",
   introSkip: "تخطي",
   // ---- shared header / nav / footer ----

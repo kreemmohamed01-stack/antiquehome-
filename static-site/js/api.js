@@ -659,6 +659,35 @@ function cartLineName(l) {
   return l.name;
 }
 
+function cartTx(key, fallbackEn) {
+  return window.AH_I18N && window.AH_I18N.t ? window.AH_I18N.t(key, fallbackEn) : fallbackEn;
+}
+
+// Stock notice toast (same spot as the "added" toast, amber mark, longer).
+function showCartNotice(text) {
+  try {
+    let host = document.getElementById("ahToastHost");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "ahToastHost";
+      host.style.cssText = "position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none";
+      document.body.appendChild(host);
+    }
+    const toast = document.createElement("div");
+    toast.setAttribute("role", "alert");
+    toast.style.cssText = "display:flex;align-items:center;gap:10px;background:#14110C;color:#fff;padding:12px 20px;font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.02em;box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease;max-width:min(92vw,460px)";
+    toast.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" style="flex:none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D9A441" stroke-width="1.6"/><line x1="12" y1="7" x2="12" y2="13" stroke="#D9A441" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="#D9A441"/></svg><span></span>`;
+    toast.querySelector("span").textContent = text;
+    host.appendChild(toast);
+    requestAnimationFrame(() => { toast.style.opacity = "1"; toast.style.transform = "translateY(0)"; });
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(-8px)";
+      setTimeout(() => toast.remove(), 400);
+    }, 3800);
+  } catch {}
+}
+
 // Cart, stored client-side same as before.
 const Cart = {
   KEY: "ah_cart",
@@ -669,14 +698,33 @@ const Cart = {
     try { localStorage.setItem(this.KEY, JSON.stringify(items)); } catch {}
     document.dispatchEvent(new CustomEvent("cart:changed", { detail: items }));
   },
+  // Returns true when something was added. `item.max` (pieces in stock)
+  // caps the line: the bag never holds more than the shop has.
   add(item, qty) {
     const items = this.read();
     const existing = items.find((i) => i.id === item.id);
-    if (existing) existing.qty += qty;
-    else items.push({ ...item, qty });
+    const max = item.max != null && !isNaN(item.max) ? Math.max(0, Math.floor(Number(item.max))) : null;
+    const have = existing ? existing.qty : 0;
+    let trimmed = false;
+    if (max != null) {
+      if (max <= 0) { showCartNotice(cartTx("cartOutOfStock", "Sorry, “{name}” is out of stock").replace("{name}", cartLineName(item))); return false; }
+      if (have + qty > max) {
+        const room = max - have;
+        if (room <= 0) {
+          showCartNotice(cartTx("cartMaxReached", "Only {n} left of “{name}” — they're all in your bag").replace("{n}", max).replace("{name}", cartLineName(item)));
+          return false;
+        }
+        qty = room;
+        trimmed = true;
+        showCartNotice(cartTx("cartOnlyLeft", "Only {n} left of “{name}” — added what's available").replace("{n}", max).replace("{name}", cartLineName(item)));
+      }
+    }
+    if (existing) { existing.qty += qty; if (max != null) existing.max = max; }
+    else items.push({ ...item, qty, ...(max != null ? { max } : {}) });
     this.write(items);
-    showAddedToCartToast(cartLineName(item));
+    if (!trimmed) showAddedToCartToast(cartLineName(item));
     trackEvent("add_to_cart", item.id);
+    return true;
   },
   remove(id) {
     this.write(this.read().filter((i) => i.id !== id));
@@ -684,8 +732,53 @@ const Cart = {
   setQty(id, qty) {
     const items = this.read();
     const it = items.find((i) => i.id === id);
-    if (it) it.qty = Math.max(1, qty);
+    if (it) {
+      let q = Math.max(1, qty);
+      if (it.max != null && q > it.max) {
+        q = Math.max(1, it.max);
+        showCartNotice(cartTx("cartMaxReached", "Only {n} left of “{name}” — they're all in your bag").replace("{n}", it.max).replace("{name}", cartLineName(it)));
+      }
+      it.qty = q;
+    }
     this.write(items);
+  },
+  // Re-checks every line against live stock (a bag saved days ago may hold
+  // pieces that sold out since). Sold-out lines are removed, oversized ones
+  // trimmed. Resolves to the list of changes: [{name, qty: 0 | n}].
+  async sync() {
+    const items = this.read();
+    if (!items.length) return [];
+    const slugOf = (l) => String(l.id || "").split("::")[0];
+    const slugs = [...new Set(items.map(slugOf))];
+    let live;
+    try {
+      const r = await fetch("/api/products?stock=" + encodeURIComponent(slugs.join(",")), { cache: "no-store" });
+      if (!r.ok) return [];
+      live = await r.json();
+    } catch { return []; }
+    const bySlug = new Map(live.map((p) => [p.slug, p]));
+    const pool = new Map(); // pieces left per product (+ size), shared by lines
+    const changes = [];
+    const kept = [];
+    for (const l of items) {
+      const p = bySlug.get(slugOf(l));
+      let key, avail;
+      if (!p) { key = "x:" + l.id; avail = 0; }
+      else {
+        const rest = String(l.id).split("::").slice(1);
+        const v = rest.length ? p.variants.find((x) => x.label === rest[0]) : null;
+        key = p.slug + "::" + (v ? v.label : "");
+        avail = v ? v.stock : p.stock_qty;
+      }
+      const left = pool.has(key) ? pool.get(key) : avail;
+      l.max = avail;
+      if (left <= 0) { changes.push({ name: cartLineName(l), qty: 0 }); pool.set(key, 0); continue; }
+      if (l.qty > left) { l.qty = left; changes.push({ name: cartLineName(l), qty: left }); }
+      pool.set(key, left - l.qty);
+      kept.push(l);
+    }
+    this.write(kept);
+    return changes;
   },
   clear() { this.write([]); },
   count() { return this.read().reduce((s, i) => s + i.qty, 0); },

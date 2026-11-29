@@ -114,11 +114,14 @@
         const price = parseFloat(addBtn.getAttribute("data-add-price") || "0") || 0;
         const image = addBtn.getAttribute("data-add-image") || "";
         const weightKg = parseFloat(addBtn.getAttribute("data-add-weight") || "0") || 0;
-        if (id) Cart.add({ id, name, nameAr, price, image, weightKg }, 1);
+        const stockAttr = addBtn.getAttribute("data-add-stock");
+        const max = stockAttr != null && stockAttr !== "" ? Number(stockAttr) : undefined;
+        const ok = id ? Cart.add({ id, name, nameAr, price, image, weightKg, max }, 1) : false;
+        if (!ok) return;
         if (!reduced) pop(addBtn);
         const card = addBtn.closest(".pcard, .arr3d__card, article");
         const photo = card && card.querySelector("img");
-        if (id && typeof flyToCart === "function") flyToCart(addBtn, image || (photo && (photo.currentSrc || photo.src)));
+        if (typeof flyToCart === "function") flyToCart(addBtn, image || (photo && (photo.currentSrc || photo.src)));
       }
     }
     document.addEventListener("click", onDocClick);
@@ -285,6 +288,7 @@
         lockScroll();
         closeBtn && closeBtn.focus();
         document.addEventListener("keydown", onKey);
+        if (triggerId === "cartBtn" && window.checkCartStock) window.checkCartStock();
       }
       function close() {
         wrap.classList.remove("is-open");
@@ -396,7 +400,7 @@
               <div class="qty" role="group" aria-label="${t("quantityForItem", "Quantity for {name}").replace("{name}", cartLineName(l))}">
                 <button type="button" class="qty__btn" data-step="-1" data-qty-id="${l.id}" aria-label="Decrease quantity"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8" x2="13" y2="8"></line></svg></button>
                 <span class="qty__num">${l.qty}</span>
-                <button type="button" class="qty__btn" data-step="1" data-qty-id="${l.id}" aria-label="Increase quantity"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="3" x2="8" y2="13"></line><line x1="3" y1="8" x2="13" y2="8"></line></svg></button>
+                <button type="button" class="qty__btn" data-step="1" data-qty-id="${l.id}" aria-label="Increase quantity"${l.max != null && l.qty >= l.max ? " disabled" : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="3" x2="8" y2="13"></line><line x1="3" y1="8" x2="13" y2="8"></line></svg></button>
               </div>
             </div>
           </div>
@@ -472,6 +476,20 @@
     cartItemsEl && cartItemsEl.addEventListener("click", onCartListClick);
 
     document.addEventListener("cart:changed", renderCart);
+    // Live stock check of the saved bag: on every page load (a returning
+    // visitor's bag may hold pieces that sold out since) and whenever the
+    // cart drawer opens. Sold-out lines drop out, oversized ones shrink.
+    function checkCartStock() {
+      if (typeof Cart.sync !== "function" || !Cart.read().length) return Promise.resolve([]);
+      return Cart.sync().then((changes) => {
+        changes.forEach((c) => showCartNotice(c.qty === 0
+          ? t("cartRemovedSoldOut", "“{name}” sold out and was removed from your bag").replace("{name}", c.name)
+          : t("cartReducedTo", "Only {n} left of “{name}” — your bag was updated").replace("{n}", c.qty).replace("{name}", c.name)));
+        return changes;
+      });
+    }
+    window.checkCartStock = checkCartStock;
+    if (!document.getElementById("checkoutSlot")) checkCartStock();
     document.addEventListener("ah:langchange", renderCart);
     renderCart();
     // Pick up the dashboard's featured coupon on load, and keep checking

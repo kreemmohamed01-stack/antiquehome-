@@ -108,7 +108,7 @@
         <a class="arr3d__name" href="/product/${encodeURIComponent(p.slug)}" data-pname-en="${esc(p.name)}" data-pname-ar="${esc(p.name_ar || "")}">${esc(AH_I18N.productName(p))}</a>
         <span class="arr3d__rule" aria-hidden="true"><i></i><b></b><i></i></span>
         <p class="arr3d__price">${money(p.price)}</p>
-        <button class="arr3d__add" type="button" data-add="${esc(p.name)}" data-add-ar="${esc(p.name_ar || "")}" data-add-id="${esc(p.slug)}" data-add-price="${p.price}" data-add-image="${esc(splitFocal(img).src)}" data-add-weight="${p.weight_kg || 0}">
+        <button class="arr3d__add" type="button" data-add="${esc(p.name)}" data-add-ar="${esc(p.name_ar || "")}" data-add-id="${esc(p.slug)}" data-add-price="${p.price}" data-add-image="${esc(splitFocal(img).src)}" data-add-weight="${p.weight_kg || 0}" data-add-stock="${(p.variants || []).length ? "" : Number(p.stock_qty) || 0}">
           <span>${AH_I18N.getLang && AH_I18N.getLang() === "ar" ? "أضف للسلة" : "Add to Cart"}</span>
         </button>
       </div>`;

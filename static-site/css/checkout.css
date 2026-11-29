@@ -787,3 +787,8 @@
 .chk__field.has-error,
 .chk__fieldLabeled.has-error .chk__fieldInput{ border-color:#b3261e; }
 .chk__agree.has-error .chk__agreeBox{ border-color:#b3261e; }
+
+/* Bag changed because of live stock (sold-out pieces removed / trimmed) */
+.chk__stockNotice{ margin:0 0 14px; padding:12px 14px; border:1px solid #D9A441; background:#FBF4E4; color: var(--ink-900); font-size:12.5px; line-height:1.55; }
+.chk__stockNotice strong{ display:block; font-weight:600; margin-bottom:4px; }
+.chk__stockNotice ul{ margin:0; padding-inline-start:18px; }

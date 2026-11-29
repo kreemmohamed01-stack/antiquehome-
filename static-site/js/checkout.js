@@ -424,6 +424,7 @@
             </label>
             ${fieldErr("agree")}
 
+            ${state.stockNotice && state.stockNotice.length ? `<div class="chk__stockNotice" role="alert"><strong>${t("cartStockUpdated", "Your bag was updated — some pieces are no longer available:")}</strong><ul>${state.stockNotice.map((m) => `<li>${m}</li>`).join("")}</ul></div>` : ""}
             ${state.error ? `<p style="color:#a33;margin-top:8px">${state.error}</p>` : ""}
 
             <button type="button" class="chk__submit" id="placeOrderBtn" ${state.placing ? "disabled" : ""}>
@@ -608,6 +609,13 @@
     state.placing = true;
     render();
 
+    if (await checkStock()) {
+      state.placing = false;
+      render();
+      if (state.lines.length === 0) { state.error = t("errEmptyCart", "Your cart is empty."); render(); }
+      return;
+    }
+
     try {
       const { subtotal, shipping, discount, total } = computeTotals();
       const deliveryLabel =
@@ -640,7 +648,23 @@
         : t("errPlaceOrder", "Something went wrong placing your order. Please try again.");
       state.placing = false;
       render();
+      if (err && err.data && /sold out|no longer available/i.test(err.data.error || "")) checkStock();
     }
+  }
+
+  // Live stock check of the bag: sold-out pieces are removed and oversized
+  // quantities trimmed before the customer can place the order.
+  async function checkStock() {
+    if (typeof Cart.sync !== "function") return false;
+    const changes = await Cart.sync();
+    if (!changes.length) return false;
+    state.stockNotice = changes.map((c) => c.qty === 0
+      ? t("cartRemovedSoldOut", "“{name}” sold out and was removed from your bag").replace("{name}", c.name)
+      : t("cartReducedTo", "Only {n} left of “{name}” — your bag was updated").replace("{n}", c.qty).replace("{name}", c.name));
+    syncCart();
+    const box = document.querySelector(".chk__stockNotice");
+    if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    return true;
   }
 
   function syncCart() {
@@ -651,6 +675,7 @@
   async function init() {
     syncCart();
     document.addEventListener("cart:changed", syncCart);
+    checkStock();
     if (state.lines.length) trackEvent("checkout_started");
 
     // pick up a coupon already applied in the cart drawer (site-chrome.js
