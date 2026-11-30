@@ -441,7 +441,17 @@
 
     await load();
     // Keep the live-visitor number and funnel roughly live without a full
-    // page reload — same 30s cadence the rest of the admin uses elsewhere.
-    setInterval(load, 30000);
+    // page reload. Every refresh wakes the Neon database, and a forgotten
+    // open tab used to keep it awake 24/7 (burning the free compute
+    // hours), so it only refreshes while the tab is visible AND someone
+    // touched the page in the last 10 minutes; coming back refreshes once.
+    let lastActive = Date.now();
+    ["pointerdown", "keydown", "scroll", "pointermove"].forEach((ev) =>
+      window.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+    const idle = () => document.hidden || Date.now() - lastActive > 10 * 60 * 1000;
+    setInterval(() => { if (!idle()) load(); }, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) { lastActive = Date.now(); load(); }
+    });
   })();
 })();
