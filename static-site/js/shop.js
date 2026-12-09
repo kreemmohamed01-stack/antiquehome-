@@ -157,8 +157,8 @@
           </div>
 
           <header class="header">
-            <a class="brand" href="/" aria-label="Antique Home — Vase &amp; Decor">
-              <img class="brand__logo" src="https://res.cloudinary.com/nidqayoe/image/upload/f_auto,q_auto/v1795103409/antique-home/site/images/brand/logo.png" alt="Antique Home — Vase &amp; Decor" />
+            <a class="brand brand--badge" href="/" aria-label="Antique Home — Vase &amp; Decor">
+              <img class="brand__logo" src="/images/brand/logo-badge.webp" width="480" height="480" alt="Antique Home — Vase &amp; Decor" />
               <span class="brand__shine" aria-hidden="true"></span>
             </a>
             <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sideMenu" aria-label="Open menu">
@@ -210,8 +210,8 @@
           </div>
           <div class="shop-header">
             <header class="header">
-              <a class="brand" href="/" aria-label="Antique Home — Vase &amp; Decor">
-                <img class="brand__logo" src="https://res.cloudinary.com/nidqayoe/image/upload/f_auto,q_auto/v1795103409/antique-home/site/images/brand/logo.png" alt="Antique Home — Vase &amp; Decor" />
+              <a class="brand brand--badge" href="/" aria-label="Antique Home — Vase &amp; Decor">
+                <img class="brand__logo" src="/images/brand/logo-badge.webp" width="480" height="480" alt="Antique Home — Vase &amp; Decor" />
                 <span class="brand__shine" aria-hidden="true"></span>
               </a>
               <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sideMenu" aria-label="Open menu">

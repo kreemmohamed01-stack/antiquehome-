@@ -5297,3 +5297,22 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 /* 24px minimum tap target (WCAG 2.2) */
 .lang-btn{ min-height:24px; }
 
+
+/* ---------- round badge logo (navy medallion) ----------
+   The badge is full-colour artwork, so none of the line-art tricks
+   above apply: no gold recolour filter, no crop frame, no sweep. */
+.brand.brand--badge{
+  width: calc(var(--logo-w) * .56);
+  aspect-ratio: 1;
+  overflow: visible;
+  border-radius: 50%;
+}
+.brand.brand--badge .brand__logo{
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,.35));
+}
+.brand.brand--badge .brand__shine{ display: none; }
