@@ -1,3 +1,4 @@
+const { purgeOnWrite } = require("./_cdn.js");
 const { sql, edgeCache } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
 
@@ -16,7 +17,7 @@ async function readBody(req) {
   return body || {};
 }
 
-module.exports = async (req, res) => {
+module.exports = purgeOnWrite(async (req, res) => {
   try {
     if (req.method === "GET") {
       const rows = await sql`SELECT * FROM categories ORDER BY sort_order ASC, name ASC`;
@@ -93,4 +94,4 @@ module.exports = async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Failed to save category (slug may already exist)." });
   }
-};
+});

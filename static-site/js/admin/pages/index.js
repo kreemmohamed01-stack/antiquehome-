@@ -54,7 +54,7 @@
     const v = data.visitors || {};
     document.getElementById("visitorStrip").innerHTML = `
       <div class="admin__stat">
-        <div class="admin__stat-top"><span class="admin__stat-label">Live Now</span></div>
+        <div class="admin__stat-top"><span class="admin__stat-label">Last hour</span></div>
         <div class="admin__stat-value" style="${v.live > 0 ? 'color:var(--a-green)' : ''}">${v.live || 0}</div>
       </div>
       <div class="admin__stat">

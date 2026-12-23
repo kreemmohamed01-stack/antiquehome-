@@ -1,3 +1,4 @@
+const { purgeOnWrite } = require("./_cdn.js");
 const { sql, edgeCache } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
 
@@ -7,7 +8,7 @@ async function readBody(req) {
   return body || {};
 }
 
-module.exports = async (req, res) => {
+module.exports = purgeOnWrite(async (req, res) => {
   try {
     // POST /api/coupons  { code } -> public, validates a coupon at checkout.
     if (req.method === "POST" && !req.query.admin) {
@@ -73,4 +74,4 @@ module.exports = async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Server error" });
   }
-};
+}, (req) => req.method !== "POST" || !!req.query.admin);

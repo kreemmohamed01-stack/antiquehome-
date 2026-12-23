@@ -1,3 +1,4 @@
+const { purgeOnWrite } = require("./_cdn.js");
 const { sql, effectiveSalePercent, priceWithSale, getSiteSale } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
 
@@ -182,7 +183,7 @@ async function orderStockLines(orderId) {
   return stockLines(rows.map((r) => ({ productId: r.product_id, variantLabel: r.variant_label, name: r.name_snapshot, qty: r.qty })));
 }
 
-module.exports = async (req, res) => {
+module.exports = purgeOnWrite(async (req, res) => {
   try {
     // GET /api/orders?id=123  -> single order + items (public, needed by
     // the order-confirmation page right after checkout).
@@ -317,4 +318,4 @@ module.exports = async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Server error" });
   }
-};
+});

@@ -1,3 +1,4 @@
+const { purgeOnWrite } = require("./_cdn.js");
 const { sql, edgeCache } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
 
@@ -34,7 +35,7 @@ async function readBody(req) {
   return body || {};
 }
 
-module.exports = async (req, res) => {
+module.exports = purgeOnWrite(async (req, res) => {
   try {
     const key = String(req.query.key || "").trim();
     if (!key) { res.status(400).json({ error: "Missing key" }); return; }
@@ -92,4 +93,4 @@ module.exports = async (req, res) => {
     console.error(err);
     res.status(500).json({ error: "Failed to save setting." });
   }
-};
+});

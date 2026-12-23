@@ -1,7 +1,8 @@
+const { purgeOnWrite } = require("./_cdn.js");
 const { sql, edgeCache } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
 
-module.exports = async (req, res) => {
+module.exports = purgeOnWrite(async (req, res) => {
   try {
     if (req.method === "GET") {
       const rows = await sql`SELECT * FROM shipping_rates ORDER BY sort_order`;
@@ -34,4 +35,4 @@ module.exports = async (req, res) => {
     console.error(err);
     res.status(500).json({ rates: [] });
   }
-};
+});

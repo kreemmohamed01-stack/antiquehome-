@@ -8,6 +8,7 @@
 // renders the product exactly as before.
 const fs = require("fs");
 const path = require("path");
+const { cdnCache } = require("./_cdn.js");
 const { sql } = require("./_db.js");
 const { SITE_URL } = require("./_seo.js");
 
@@ -59,7 +60,7 @@ module.exports = async (req, res, slugParam) => {
   if (!product) {
     // Unknown slug: keep the noindex the template ships with, and say 404
     // so Google drops it instead of reporting a "soft 404".
-    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300");
+    cdnCache(res, { ttl: 3600, fallback: 300 });
     res.status(404).send(html);
     return;
   }
@@ -137,6 +138,6 @@ module.exports = async (req, res, slugParam) => {
     .replace("<link rel=\"manifest\" href=\"/site.webmanifest\" />", (m) => `${m}\n${head}`);
 
   // Cached at the edge so repeat visits/crawls don't hit the function or DB.
-  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=600, stale-while-revalidate=86400");
+  cdnCache(res, { ttl: 86400, fallback: 600 });
   res.status(200).send(html);
 };

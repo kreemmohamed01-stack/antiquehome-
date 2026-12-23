@@ -84,7 +84,7 @@ async function dashboardData() {
 
   const visitors = await safe(async () => (await sql`
     SELECT
-      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= now() - interval '5 minutes')::int AS live,
+      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= now() - interval '1 hour')::int AS live,
       COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('day', now()))::int AS today_visitors,
       COUNT(*) FILTER (WHERE created_at >= date_trunc('day', now()))::int AS today_views,
       COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('week', now()))::int AS week_visitors,
@@ -196,7 +196,7 @@ module.exports = async (req, res) => {
   // ---- Live visitors + by-page breakdown ----
   const live = await safe(async () => (await sql`
     SELECT COUNT(DISTINCT visitor_id)::int AS c FROM visits
-    WHERE is_admin = false AND created_at >= now() - interval '5 minutes'
+    WHERE is_admin = false AND created_at >= now() - interval '1 hour'
   `)[0]?.c ?? 0, 0);
 
   const pageRows = await safe(async () => await sql`

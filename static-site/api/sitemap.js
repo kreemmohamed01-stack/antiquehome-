@@ -3,6 +3,7 @@
 // from the database each time so new products/categories show up
 // without a redeploy. Cached at the edge for an hour since a sitemap
 // doesn't need to be instantly fresh.
+const { cdnCache } = require("./_cdn.js");
 const { sql } = require("./_db.js");
 const { SITE_URL } = require("./_seo.js");
 const productPage = require("./_product-page.js");
@@ -65,7 +66,7 @@ ${entries.join("\n")}
 </urlset>`;
 
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
-    res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+    cdnCache(res, { ttl: 86400, fallback: 3600 });
     res.status(200).send(xml);
   } catch (err) {
     // A broken sitemap (e.g. the updated_at column not existing yet)

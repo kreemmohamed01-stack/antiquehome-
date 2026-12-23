@@ -2,6 +2,7 @@
 // step — Vercel picks up any file under /api as its own serverless
 // function automatically.
 const { neon } = require("@neondatabase/serverless");
+const { cdnCache } = require("./_cdn.js");
 
 const sql = neon(process.env.DATABASE_URL);
 
@@ -35,22 +36,12 @@ async function getSiteSale() {
   }
 }
 
-// Lets Vercel's edge CDN serve a public, read-only GET response for 60s
-// (and keep serving it for up to 10 more minutes while it refreshes in
-// the background) instead of waking a function + querying Postgres on
-// every single page view. Only used on storefront reads; admin pages
-// bypass it because js/api.js adds a unique cache-busting param to every
-// GET made from /admin/*, so edits always show up instantly there.
-// Browsers also reuse the response for a short window (capped at 30s), so
-// moving between pages doesn't re-request categories/settings/products
-// every time (each request counts against the plan's edge-request quota).
-// stale-while-revalidate: once a copy is older than sMaxAge, the edge still
-// answers instantly with it and refreshes from the database in the
-// background, so a visitor never waits on a cold database. Freshness is
-// unchanged: the first request after sMaxAge triggers the refresh.
-function edgeCache(res, sMaxAge = 60, swr = 86400) {
-  const browser = Math.min(sMaxAge, 30);
-  res.setHeader("Cache-Control", `public, max-age=${browser}, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`);
+// Public storefront reads: kept on Vercel's CDN and cleared by any dashboard
+// save or order (see _cdn.js), so page views don't wake the Neon database.
+// Browsers reuse their copy for 30s, which spares requests between pages.
+// Admin pages bypass this: js/api.js adds a unique param to every GET there.
+function edgeCache(res, fallback = 60) {
+  cdnCache(res, { fallback, browser: 30 });
 }
 
 module.exports = { sql, stockState, effectiveSalePercent, priceWithSale, getSiteSale, edgeCache };

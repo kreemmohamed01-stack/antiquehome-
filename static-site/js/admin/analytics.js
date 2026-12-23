@@ -196,7 +196,7 @@
 
   function renderLiveAndPages() {
     document.getElementById("liveNum").textContent = state.data.live;
-    document.getElementById("liveDot").innerHTML = `${state.data.live} live`;
+    document.getElementById("liveDot").innerHTML = `${state.data.live} in the last hour`;
     const pages = state.data.pageCounts;
     const max = Math.max(...Object.values(pages), 1);
     const order = ["Homepage", "Shop", "Product Pages", "Checkout", "Other"];
@@ -449,7 +449,7 @@
     ["pointerdown", "keydown", "scroll", "pointermove"].forEach((ev) =>
       window.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
     const idle = () => document.hidden || Date.now() - lastActive > 10 * 60 * 1000;
-    setInterval(() => { if (!idle()) load(); }, 60000);
+    setInterval(() => { if (!idle()) load(); }, 300000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) { lastActive = Date.now(); load(); }
     });

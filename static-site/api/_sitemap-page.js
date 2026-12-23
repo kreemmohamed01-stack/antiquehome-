@@ -5,6 +5,7 @@
 // the page shell (header, footer, styles) and swaps in its own <main>.
 const fs = require("fs");
 const path = require("path");
+const { cdnCache } = require("./_cdn.js");
 const { sql } = require("./_db.js");
 const { SITE_URL } = require("./_seo.js");
 
@@ -91,6 +92,6 @@ module.exports = async (req, res) => {
     .replace("</head>", `${STYLE}\n</head>`);
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  cdnCache(res, { ttl: 86400, fallback: 3600 });
   res.status(200).send(html);
 };

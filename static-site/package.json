@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",
+    "@vercel/functions": "^4.0.7",
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.1"
   },

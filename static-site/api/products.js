@@ -1,3 +1,4 @@
+const { cdnCache, purgeOnWrite } = require("./_cdn.js");
 const { pingIndexNow } = require("./_seo.js");
 const { sql, edgeCache, getSiteSale } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
@@ -41,22 +42,20 @@ async function readBody(req) {
   return body || {};
 }
 
-module.exports = async (req, res) => {
+module.exports = purgeOnWrite(async (req, res) => {
   try {
     if (req.method === "GET") {
       const { slug, id, category, status } = req.query;
       // Storefront reads (single product by slug, a category listing, or
       // the active catalog) are edge-cached; the bare admin listing (no
       // query params) is not.
-      // Short window: a 10-minute stale copy meant dashboard edits (prices,
-      // drag-and-drop order) took up to 10 minutes to show on the shop.
-      if (slug || (category && category !== "all") || status === "active") edgeCache(res, 60, 86400);
+      if (slug || (category && category !== "all") || status === "active") edgeCache(res);
 
       // GET /api/products?stock=slug1,slug2 -> live stock for the cart check
-      // (never cached: a sold-out piece must show as sold out right away).
+      // (every order and stock edit clears the CDN copy; without that it isn't cached).
       if (req.query.stock) {
         const slugs = String(req.query.stock).split(",").map((s) => s.trim()).filter(Boolean).slice(0, 100);
-        res.setHeader("Cache-Control", "no-store");
+        cdnCache(res, { fallback: 0 });
         const rows = slugs.length
           ? await sql`SELECT slug, stock_qty, variants FROM products WHERE slug = ANY(${slugs}) AND status = 'active'`
           : [];
@@ -340,4 +339,4 @@ module.exports = async (req, res) => {
     const detail = err && err.message ? String(err.message).slice(0, 200) : "";
     res.status(500).json({ error: detail ? `Server error: ${detail}` : "Server error" });
   }
-};
+});
