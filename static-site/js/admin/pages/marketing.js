@@ -7,7 +7,7 @@
     document.getElementById("newsletterCount").textContent = `${rows.length} signup${rows.length === 1 ? "" : "s"}`;
     document.getElementById("newsletterList").innerHTML = rows.length ? rows.map((r) => `
       <div class="admin__prow">
-        <div class="admin__prow-main"><div class="admin__prow-name">${r.email}</div><div class="admin__prow-sku">Signed up ${fmtDate(r.created_at)}</div></div>
+        <div class="admin__prow-main"><div class="admin__prow-name">${esc(r.email)}</div><div class="admin__prow-sku">Signed up ${fmtDate(r.created_at)}</div></div>
         <button type="button" class="admin__iconAct admin__iconAct--danger" data-del="${r.id}" aria-label="Remove">
           <svg viewBox="0 0 24 24"><path d="M5.6 7.2h12.8l-1 12.4H6.6Z"></path></svg>
         </button>

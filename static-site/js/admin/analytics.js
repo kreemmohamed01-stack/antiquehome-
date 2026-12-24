@@ -338,7 +338,6 @@
       <div class="an__cartItem"><div class="an__cartLabel">Add to Cart</div><div class="an__cartValue">${num(c.adds)}</div></div>
       <div class="an__cartItem"><div class="an__cartLabel">Checkout Started</div><div class="an__cartValue">${num(c.checkoutStarted)}</div></div>
       <div class="an__cartItem"><div class="an__cartLabel">Abandoned Carts</div><div class="an__cartValue">${num(c.abandoned)}</div></div>
-      <div class="an__cartItem"><div class="an__cartLabel">Recovered Carts</div><div class="an__cartValue">${num(c.recovered)}</div></div>
     `;
   }
 

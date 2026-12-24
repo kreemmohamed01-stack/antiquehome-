@@ -93,7 +93,7 @@
             ${data.recentOrders.map((o) => `
               <tr>
                 <td>${o.order_number}</td>
-                <td>${o.customer_name}</td>
+                <td>${esc(o.customer_name)}</td>
                 <td>${o.item_count} items</td>
                 <td>${fmt(parseFloat(o.total))}</td>
                 <td><span class="${pillClass(o.status)}">${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span></td>

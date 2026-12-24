@@ -18,7 +18,7 @@
     }
 
     document.getElementById("pageHead").innerHTML = `
-      <img src="${cldUrl(items[0]?.image_snapshot || "https://res.cloudinary.com/nidqayoe/image/upload/v1795103423/antique-home/site/images/home/section-2-main.webp", 600)}" alt="">
+      <img src="${esc(cldUrl(items[0]?.image_snapshot || "https://res.cloudinary.com/nidqayoe/image/upload/v1795103423/antique-home/site/images/home/section-2-main.webp", 600))}" alt="">
       <div class="admin__pageHead-body">
         <p class="admin__crumb"><a href="/admin/index.html">Dashboard</a><a href="/admin/orders.html">Orders</a><span>${order.order_number}</span></p>
         <h1 class="admin__pageTitle">${order.order_number}</h1>
@@ -51,24 +51,26 @@
 
     document.getElementById("customerCard").innerHTML = `
       <div class="admin__panel-head"><h2 class="admin__panel-title">Customer</h2></div>
-      <p><strong>${order.customer_name}</strong></p>
-      ${order.email ? `<p>${order.email}</p>` : ""}
-      <p>${order.phone}</p>
+      <p><strong>${esc(order.customer_name)}</strong></p>
+      ${order.email ? `<p>${esc(order.email)}</p>` : ""}
+      <p>${esc(order.phone)}</p>
     `;
 
     document.getElementById("shippingCard").innerHTML = `
       <div class="admin__panel-head"><h2 class="admin__panel-title">Shipping</h2></div>
-      <p>${order.governorate || ""} ${order.city ? "· " + order.city : ""}</p>
-      <p>${order.address || ""}</p>
-      <p style="color:var(--a-text-dim);font-size:12px">${order.delivery_method} · ${order.payment_method}</p>
-      ${order.payment_reference ? `<p style="color:var(--a-text-dim);font-size:12px">InstaPay ref: <strong style="color:var(--a-text)">${order.payment_reference}</strong></p>` : ""}
+      <p>${esc(order.governorate)} ${order.city ? "· " + esc(order.city) : ""}</p>
+      <p>${esc(order.address)}</p>
+      <p style="color:var(--a-text-dim);font-size:12px">${esc(order.delivery_method)} · ${esc(order.payment_method)}</p>
+      ${order.payment_reference ? `<p style="color:var(--a-text-dim);font-size:12px">InstaPay ref: <strong style="color:var(--a-text)">${esc(order.payment_reference)}</strong></p>` : ""}
+      ${order.payment_sender_name ? `<p style="color:var(--a-text-dim);font-size:12px">Sent by: <strong style="color:var(--a-text)">${esc(order.payment_sender_name)}</strong></p>` : ""}
+      ${order.notes ? `<p>Customer note: ${esc(order.notes)}</p>` : ""}
     `;
 
     document.getElementById("itemsCard").innerHTML = `
       <div class="admin__panel-head"><h2 class="admin__panel-title">Order Items</h2></div>
       ${items.map((it) => `
         <div class="admin__prow">
-          <img src="${cldUrl(it.image_snapshot || "https://res.cloudinary.com/nidqayoe/image/upload/f_auto,q_auto/v1795103409/antique-home/site/images/brand/logo.png", 80)}" alt="">
+          <img src="${esc(cldUrl(it.image_snapshot || "https://res.cloudinary.com/nidqayoe/image/upload/f_auto,q_auto/v1795103409/antique-home/site/images/brand/logo.png", 80))}" alt="">
           <div class="admin__prow-main">
             <div class="admin__prow-name">${it.name_snapshot}</div>
             <div class="admin__prow-sku">${[it.color_name, it.variant_label].filter(Boolean).join(" · ")}</div>

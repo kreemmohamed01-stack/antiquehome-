@@ -2,6 +2,11 @@
 // Every admin/*.html page includes this after its own content markup and
 // calls AdminShell.init({ active: "dashboard", orderCount: ... }).
 
+// Text typed by customers goes through this before it is put in a dashboard page.
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 const NAV_ITEMS = [
   { href: "/admin/index.html", label: "Dashboard", icon: "dashboard", key: "dashboard" },
   { href: "/admin/orders.html", label: "Orders", icon: "orders", key: "orders", badge: true },
@@ -41,6 +46,7 @@ const AdminShell = {
       if (!check.ok) { location.href = "/admin/login.html"; return null; }
       const data = await check.json();
       email = data.email || email;
+      try { localStorage.setItem("ah_owner", "1"); } catch {} // the shop's own browsing stays out of the visitor figures (api.js)
     } catch {
       location.href = "/admin/login.html";
       return null;

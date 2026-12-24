@@ -5,7 +5,7 @@
     const customers = await API.get("/api/customers");
     document.getElementById("rows").innerHTML = customers.map((c) => `
       <tr>
-        <td>${c.name || "—"}</td><td>${c.email}</td><td>${c.phone || "—"}</td>
+        <td>${esc(c.name || "—")}</td><td>${esc(c.email || "—")}</td><td>${esc(c.phone || "—")}</td>
         <td>${c.order_count}</td><td>${fmtMoney(c.total_spent)}</td>
         <td>${new Date(c.last_order).toLocaleDateString("en-US")}</td>
       </tr>

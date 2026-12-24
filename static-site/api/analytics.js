@@ -1,5 +1,15 @@
 const { sql } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
+const { queue } = require("./_stats.js");
+
+const TZ = "Africa/Cairo";
+const cairoDate = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d); // YYYY-MM-DD
+const addDays = (ymd, n) => new Date(Date.parse(ymd + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+function cairoMidnight(ymd) { // the instant that Cairo day starts
+  const utc = Date.parse(ymd + "T00:00:00Z");
+  for (const h of [3, 2]) { const t = new Date(utc - h * 3600000); if (cairoDate(t) === ymd) return t; }
+  return new Date(utc - 2 * 3600000);
+}
 
 async function safe(fn, fallback) {
   try { return await fn(); } catch (err) { console.error(err); return fallback; }
@@ -49,7 +59,7 @@ async function dashboardData() {
   `)[0], { sales: 0, orders: 0, paid_orders: 0, customers: 0 });
 
   const dailySales = await safe(async () => await sql`
-    SELECT to_char(date_trunc('day', created_at), 'YYYY-MM-DD') AS day, SUM(total)::float AS total
+    SELECT to_char(created_at AT TIME ZONE 'Africa/Cairo', 'YYYY-MM-DD') AS day, SUM(total)::float AS total
     FROM orders WHERE created_at >= now() - interval '30 days' AND status IS DISTINCT FROM 'cancelled'
     GROUP BY 1 ORDER BY 1
   `, []);
@@ -85,10 +95,10 @@ async function dashboardData() {
   const visitors = await safe(async () => (await sql`
     SELECT
       COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= now() - interval '1 hour')::int AS live,
-      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('day', now()))::int AS today_visitors,
-      COUNT(*) FILTER (WHERE created_at >= date_trunc('day', now()))::int AS today_views,
-      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('week', now()))::int AS week_visitors,
-      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('month', now()))::int AS month_visitors,
+      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('day', now(), 'Africa/Cairo'))::int AS today_visitors,
+      COUNT(*) FILTER (WHERE created_at >= date_trunc('day', now(), 'Africa/Cairo'))::int AS today_views,
+      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('week', now(), 'Africa/Cairo'))::int AS week_visitors,
+      COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('month', now(), 'Africa/Cairo'))::int AS month_visitors,
       COUNT(DISTINCT visitor_id)::int AS all_time_visitors
     FROM visits WHERE is_admin = false
   `)[0], { live: 0, today_visitors: 0, today_views: 0, week_visitors: 0, month_visitors: 0, all_time_visitors: 0 });
@@ -99,6 +109,9 @@ async function dashboardData() {
 module.exports = async (req, res) => {
   const session = await getValidSession(req);
   if (!session) { res.status(401).json({ error: "Unauthorized" }); return; }
+
+  // save the visits still waiting first, so every figure below is up to the minute
+  try { await queue.drain(); } catch (err) { console.error("waiting visits not saved:", err); }
 
   if (req.query.mode === "dashboard") {
     res.status(200).json(await dashboardData());
@@ -112,16 +125,19 @@ module.exports = async (req, res) => {
   else if (range === "7d") days = 7;
   else if (range === "90d") days = 90;
 
-  let fromDate, toDate;
-  if (range === "custom" && req.query.from && req.query.to) {
-    fromDate = new Date(req.query.from + "T00:00:00.000Z");
-    toDate = new Date(req.query.to + "T23:59:59.999Z");
+  // Days are the shop's own (Cairo, with its summer time), today included.
+  let fromDate, toDate = new Date();
+  const isDay = (d) => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d));
+  if (range === "custom" && isDay(req.query.from) && isDay(req.query.to)) {
+    fromDate = cairoMidnight(req.query.from);
+    toDate = new Date(cairoMidnight(addDays(req.query.to, 1)).getTime() - 1);
+    days = Math.max(1, Math.round((toDate - fromDate) / 86400000));
   } else {
-    toDate = new Date();
-    fromDate = new Date(toDate.getTime() - days * 86400000);
+    fromDate = cairoMidnight(addDays(cairoDate(toDate), 1 - days));
   }
-  const prevFrom = new Date(fromDate.getTime() - (toDate.getTime() - fromDate.getTime()));
-  const prevTo = fromDate;
+  // the same stretch just before it, up to the same hour
+  const prevFrom = new Date(fromDate.getTime() - days * 86400000);
+  const prevTo = new Date(toDate.getTime() - days * 86400000);
 
   // ---- KPI cards (current period + previous period for the delta %) ----
   const kpiNow = await safe(async () => (await sql`
@@ -184,7 +200,7 @@ module.exports = async (req, res) => {
 
   // ---- Revenue & Orders Overview (daily series) ----
   const daily = await safe(async () => await sql`
-    SELECT to_char(date_trunc('day', created_at), 'YYYY-MM-DD') AS day,
+    SELECT to_char(created_at AT TIME ZONE 'Africa/Cairo', 'YYYY-MM-DD') AS day,
            COALESCE(SUM(total) FILTER (WHERE status IS DISTINCT FROM 'cancelled'), 0)::float AS revenue,
            COUNT(*)::int AS orders,
            COUNT(*) FILTER (WHERE status IS DISTINCT FROM 'cancelled')::int AS paid_orders,
@@ -217,12 +233,12 @@ module.exports = async (req, res) => {
 
   // ---- Best sales day / hour, growth ----
   const bestDay = await safe(async () => (await sql`
-    SELECT to_char(created_at, 'Day') AS day, SUM(total)::float AS total
+    SELECT to_char(created_at AT TIME ZONE 'Africa/Cairo', 'Day') AS day, SUM(total)::float AS total
     FROM orders WHERE created_at BETWEEN ${fromDate.toISOString()} AND ${toDate.toISOString()} AND status IS DISTINCT FROM 'cancelled'
     GROUP BY 1 ORDER BY total DESC LIMIT 1
   `)[0], null);
   const bestHour = await safe(async () => (await sql`
-    SELECT to_char(created_at, 'HH12:00 AM') AS hour, COUNT(*)::int AS orders
+    SELECT to_char(created_at AT TIME ZONE 'Africa/Cairo', 'HH12:00 AM') AS hour, COUNT(*)::int AS orders
     FROM orders WHERE created_at BETWEEN ${fromDate.toISOString()} AND ${toDate.toISOString()}
     GROUP BY 1 ORDER BY orders DESC LIMIT 1
   `)[0], null);
@@ -316,12 +332,12 @@ module.exports = async (req, res) => {
   // ---- Customer analytics: new vs returning, by month (last 6 months) ----
   const custByMonth = await safe(async () => await sql`
     WITH first_orders AS (SELECT COALESCE(NULLIF(email, ''), phone) AS customer, MIN(created_at) AS first_at FROM orders GROUP BY 1)
-    SELECT to_char(date_trunc('month', o.created_at), 'Mon') AS month,
-      COUNT(DISTINCT COALESCE(NULLIF(o.email, ''), o.phone)) FILTER (WHERE fo.first_at = date_trunc('day', o.created_at) OR fo.first_at >= date_trunc('month', o.created_at))::int AS new_customers,
-      COUNT(DISTINCT COALESCE(NULLIF(o.email, ''), o.phone)) FILTER (WHERE fo.first_at < date_trunc('month', o.created_at))::int AS returning_customers
+    SELECT to_char(o.created_at AT TIME ZONE 'Africa/Cairo', 'Mon') AS month,
+      COUNT(DISTINCT COALESCE(NULLIF(o.email, ''), o.phone)) FILTER (WHERE fo.first_at = date_trunc('day', o.created_at, 'Africa/Cairo') OR fo.first_at >= date_trunc('month', o.created_at, 'Africa/Cairo'))::int AS new_customers,
+      COUNT(DISTINCT COALESCE(NULLIF(o.email, ''), o.phone)) FILTER (WHERE fo.first_at < date_trunc('month', o.created_at, 'Africa/Cairo'))::int AS returning_customers
     FROM orders o JOIN first_orders fo ON fo.customer = COALESCE(NULLIF(o.email, ''), o.phone)
     WHERE o.created_at >= now() - interval '6 months'
-    GROUP BY date_trunc('month', o.created_at), month ORDER BY date_trunc('month', o.created_at)
+    GROUP BY date_trunc('month', o.created_at, 'Africa/Cairo'), month ORDER BY date_trunc('month', o.created_at, 'Africa/Cairo')
   `, []);
 
   const repeatPurchaseRate = await safe(async () => {
@@ -332,7 +348,7 @@ module.exports = async (req, res) => {
   }, 0);
 
   const customerLifetimeValue = await safe(async () => {
-    const rows = await sql`SELECT AVG(t)::float AS v FROM (SELECT SUM(total) AS t FROM orders WHERE status IS DISTINCT FROM 'cancelled' GROUP BY 1) x`;
+    const rows = await sql`SELECT AVG(t)::float AS v FROM (SELECT SUM(total) AS t FROM orders WHERE status IS DISTINCT FROM 'cancelled' GROUP BY COALESCE(NULLIF(email, ''), phone)) x`;
     return rows[0]?.v || 0;
   }, 0);
 
@@ -345,16 +361,6 @@ module.exports = async (req, res) => {
   `)[0]?.c ?? 0, 0);
   const purchasedSessions = kpiNow.orders; // one order per completed checkout
   const abandonedCarts = Math.max(0, checkoutStarted - purchasedSessions);
-  const recoveredCarts = await safe(async () => (await sql`
-    SELECT COUNT(DISTINCT ce.session_id)::int AS c
-    FROM cart_events ce
-    WHERE ce.event = 'checkout_started' AND ce.created_at BETWEEN ${fromDate.toISOString()} AND ${toDate.toISOString()}
-      AND EXISTS (
-        SELECT 1 FROM orders o WHERE o.created_at > ce.created_at + interval '30 minutes'
-          AND o.created_at BETWEEN ${fromDate.toISOString()} AND ${toDate.toISOString()}
-      )
-  `)[0]?.c ?? 0, 0);
-
   // ---- Orders overview (status breakdown) ----
   const statusRows = await safe(async () => await sql`
     SELECT status, COUNT(*)::int AS c FROM orders
@@ -387,7 +393,7 @@ module.exports = async (req, res) => {
     custByMonth,
     repeatPurchaseRate,
     customerLifetimeValue,
-    cartAnalytics: { adds: cartAdds, checkoutStarted, abandoned: abandonedCarts, recovered: recoveredCarts },
+    cartAnalytics: { adds: cartAdds, checkoutStarted, abandoned: abandonedCarts },
     ordersByStatus: statusRows,
     deviceAnalytics,
   });

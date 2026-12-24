@@ -805,9 +805,15 @@ function ahBeacon(path, payload) {
   } catch {}
 }
 
+// Only real shoppers are counted: not a browser signed in to the dashboard, nor an automated one.
+const AH_NO_TRACK = (() => {
+  try { return !!navigator.webdriver || location.pathname.startsWith("/admin") || localStorage.getItem("ah_owner") === "1"; } catch { return false; }
+})();
+
 // Funnel events beyond page views — add_to_cart / checkout_started.
 // Fired best-effort; a failure here never blocks the cart/checkout flow.
 function trackEvent(event, productSlug) {
+  if (AH_NO_TRACK) return;
   try {
     ahBeacon("/api/track", {
       visitorId: ahIdFrom(localStorage, "ah_vid"),
@@ -821,6 +827,7 @@ function trackEvent(event, productSlug) {
 // Visitor tracking beacon — fires on every page's load (once the page is
 // on screen, so its request never competes with the first paint).
 afterFirstPaint(function track() {
+  if (AH_NO_TRACK) return;
   try {
     const visitorId = ahIdFrom(localStorage, "ah_vid");
     const sessionId = ahIdFrom(sessionStorage, "ah_sid");

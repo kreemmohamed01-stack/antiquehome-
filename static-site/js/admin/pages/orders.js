@@ -59,7 +59,7 @@
             ${visible.map((o) => `
               <tr>
                 <td>${o.order_number}</td>
-                <td>${o.customer_name}<br><span style="color:var(--a-text-dim);font-size:11px">${o.email || o.phone}</span></td>
+                <td>${esc(o.customer_name)}<br><span style="color:var(--a-text-dim);font-size:11px">${esc(o.email || o.phone)}</span></td>
                 <td>${o.item_count} items</td>
                 <td>${fmt(o.total)}</td>
                 <td><span class="${pillClass(o.status)}">${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span></td>
@@ -73,7 +73,7 @@
           ${visible.map((o) => `
             <a href="/admin/order-detail.html?id=${o.id}" class="admin__ocard">
               <div style="display:flex;justify-content:space-between"><strong>${o.order_number}</strong><span class="${pillClass(o.status)}">${o.status}</span></div>
-              <div style="color:var(--a-text-dim);font-size:12px">${o.customer_name} · ${o.item_count} items</div>
+              <div style="color:var(--a-text-dim);font-size:12px">${esc(o.customer_name)} · ${o.item_count} items</div>
               <div style="font-weight:600">${fmt(o.total)}</div>
             </a>
           `).join("")}

@@ -185,11 +185,14 @@ async function orderStockLines(orderId) {
 
 module.exports = purgeOnWrite(async (req, res) => {
   try {
-    // GET /api/orders?id=123  -> single order + items (public, needed by
-    // the order-confirmation page right after checkout).
+    // GET /api/orders?id=AH-XXXX -> single order + items (public, needed by the
+    // order-confirmation page right after checkout). The short row number
+    // (?id=123) needs the dashboard session: anyone could count through those
+    // and read every customer's name, phone and address.
     if (req.method === "GET" && req.query.id) {
       const idOrNumber = req.query.id;
-      const orders = await sql`SELECT * FROM orders WHERE id::text = ${idOrNumber} OR order_number = ${idOrNumber}`;
+      let orders = await sql`SELECT * FROM orders WHERE order_number = ${idOrNumber}`;
+      if (!orders.length && (await getValidSession(req))) orders = await sql`SELECT * FROM orders WHERE id::text = ${idOrNumber}`;
       if (!orders.length) { res.status(404).json({ error: "Order not found" }); return; }
       const order = orders[0];
       const items = await sql`SELECT * FROM order_items WHERE order_id = ${order.id}`;
@@ -262,7 +265,7 @@ module.exports = purgeOnWrite(async (req, res) => {
       }
 
       await notifyOwnerOnWhatsApp(order, body);
-      res.status(200).json({ id: order.id, orderNumber: order.order_number });
+      res.status(200).json({ id: order.order_number, orderNumber: order.order_number });
       return;
     }
 
