@@ -46,9 +46,8 @@
   }
   window.AH_REVEAL = { scan: scanReveal };
 
-  // ---- instant navigation: prefetch on hover ----
-  // Speculation Rules: when a visitor hovers (or starts tapping) an
-  // internal link, the browser quietly downloads that page's HTML, so the
+  // ---- instant navigation: prefetch on press ----
+  // Speculation Rules: when a visitor starts pressing an internal link, the browser quietly downloads that page's HTML, so the
   // click itself feels instant. "prefetch" (not "prerender") on purpose —
   // it runs no JavaScript, so it never fires a fake page-view beacon or
   // plays the next page's scroll-reveal animations off-screen. Browsers
@@ -68,7 +67,7 @@
               { not: { selector_matches: "[target=_blank], [download]" } },
             ],
           },
-          eagerness: "moderate",
+          eagerness: "conservative", // on press: hover/viewport prefetching cost requests for pages nobody opened
         }],
       });
       document.head.appendChild(s);
@@ -489,14 +488,21 @@
       });
     }
     window.checkCartStock = checkCartStock;
-    if (!document.getElementById("checkoutSlot")) checkCartStock();
+    // On page load, at most once every 5 minutes per visit: each bag is its own
+    // CDN entry, so checking on every page could wake the database each time.
+    // Opening the bag and checking out always check.
+    if (!document.getElementById("checkoutSlot")) {
+      let last = 0;
+      try { last = Number(sessionStorage.getItem("ah_stock_at")) || 0; } catch {}
+      if (Cart.read().length && Date.now() - last > 300000) {
+        try { sessionStorage.setItem("ah_stock_at", String(Date.now())); } catch {}
+        checkCartStock();
+      }
+    }
     document.addEventListener("ah:langchange", renderCart);
     renderCart();
-    // Pick up the dashboard's featured coupon on load, and keep checking
-    // periodically so turning it on/off in the admin shows up live in an
-    // already-open cart drawer without needing a page refresh.
+    // Pick up the dashboard's featured coupon on load.
     syncFeaturedCoupon().then(renderCart);
-    setInterval(() => { syncFeaturedCoupon().then(renderCart); }, 20000);
 
     // ---- cart drawer promo code ----
     const promoToggleBtn = document.getElementById("promoToggle");
@@ -660,17 +666,17 @@
         });
       }
 
-      const film = document.getElementById("introVideo");
-      if (window.AH_INTRO_PENDING && window.AH_INTRO_PENDING() && film) {
-        // The brand intro's own (small) film downloads first; this one then
-        // loads behind the intro, so it is already playing when it fades out.
-        let begun = false;
-        const go = () => { if (!begun) { begun = true; start(); } };
-        if (film.readyState >= 4) go();
-        else {
-          film.addEventListener("canplaythrough", go, { once: true });
-          document.addEventListener("ah:introdone", go, { once: true });
-        }
+      if (window.AH_INTRO_PENDING && window.AH_INTRO_PENDING()) {
+        // Behind the brand intro: download once the page has loaded, and
+        // start playing at the moment the intro's doors open.
+        const load = () => {
+          if (video.getAttribute("src")) return;
+          video.preload = "auto";
+          video.src = (window.innerWidth >= 700 && video.dataset.srcHd) || video.dataset.src;
+        };
+        if (document.readyState !== "complete") window.addEventListener("load", load, { once: true });
+        else load();
+        document.addEventListener("ah:introdone", start, { once: true });
         return;
       }
       // No intro: the poster paints first and the video only starts

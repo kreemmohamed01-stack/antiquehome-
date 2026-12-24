@@ -21,6 +21,7 @@ antique home/
 │   ├── js/                 storefront scripts
 │   │   ├── api.js, i18n.js, site-chrome.js, chrome-partials.js  shared
 │   │   ├── <page>.js       one per page (index, shop, product, checkout…)
+│   │   ├── intro.js        homepage brand intro, drawn in code (with css/intro.css)
 │   │   ├── page-loader.js  "Loading" screen (inlined at build: data-inline)
 │   │   └── admin/          dashboard shell + effects; admin/pages/<page>.js
 │   │                       = the code for admin/<page>.html

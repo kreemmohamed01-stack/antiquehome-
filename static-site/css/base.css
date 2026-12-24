@@ -109,30 +109,6 @@ a{ color:inherit; text-decoration:none; }
   z-index:0;
 }
 
-/* ---------- brand intro (index.html) ---------- */
-.intro-on, .intro-on body{ overflow:hidden; }
-.intro{
-  position:fixed;
-  inset:0;
-  z-index:10000;
-  background:#130F0B; /* the intro film's own backdrop, so letterboxing is invisible */
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition: opacity .7s var(--ease), visibility .7s;
-}
-.intro.is-leaving{ opacity:0; visibility:hidden; }
-/* portrait phones: fill the screen edge to edge (the logo sits centred,
-   so cropping the film's top/bottom margins never touches it) */
-@media (orientation: portrait){
-  .intro__video{ object-fit:cover !important; }
-}
-.intro__video{
-  width:100%;
-  height:100%;
-  object-fit:contain; /* portrait film: full-bleed on phones, centred on desktop */
-}
-
 .hero__video{
   width:100%;
   height:100%;

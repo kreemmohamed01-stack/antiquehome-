@@ -99,69 +99,23 @@
 <script src="/js/page-loader.js" data-inline></script>
 <!-- /page-loader -->
 
-<!-- Brand intro: plays once per browser session, then fades into the
-     site. Skipped on Data Saver / 2G / reduced-motion (it's only ~190KB). Browsers only
-     allow sound in an autoplaying video after the visitor has interacted
-     with the site, so it tries with sound and otherwise plays muted. -->
-<div class="intro" id="intro" hidden>
-  <video class="intro__video" id="introVideo" playsinline preload="auto" poster="https://res.cloudinary.com/nidqayoe/image/upload/v1795103421/antique-home/site/images/home/intro-poster.webp" disablepictureinpicture></video>
+<!-- Brand intro, drawn in code (js/intro.js, css/intro.css): no video or image
+     to download. Plays once per browser session, a tap skips it, and
+     reduced-motion visitors never see it. -->
+<link rel="stylesheet" href="/css/intro.css" />
+<div class="intro" id="intro" hidden aria-hidden="true">
+  <div class="intro__door intro__door--l"><i class="intro__pull"></i></div>
+  <div class="intro__door intro__door--r"><i class="intro__pull"></i></div>
+  <div class="intro__seam"></div>
+  <div class="intro__mark">
+    <svg class="intro__orn" viewBox="-200 -118 400 122"></svg>
+    <p class="intro__name">ANTIQUE HOME</p>
+    <p class="intro__tag"><i></i><b>Vase &amp; Decor</b><i></i></p>
+    <svg class="intro__orn intro__orn--b" viewBox="-200 -118 400 122"></svg>
+  </div>
+  <canvas></canvas>
 </div>
-<script>
-(function () {
-  var intro = document.getElementById("intro");
-  var video = document.getElementById("introVideo");
-  var conn = navigator.connection || {};
-  var seen = false;
-  try { seen = sessionStorage.getItem("ah_intro") === "1"; } catch (e) {}
-  // Storage can be blocked (in-app browsers, private mode), which used to
-  // replay the intro every time someone came back to Home from a category.
-  // Coming back via Back/Forward, or from any page of this site, is never a
-  // first arrival, so never show it then.
-  try {
-    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (nav && nav.type === "back_forward") seen = true;
-    if (document.referrer && new URL(document.referrer).origin === location.origin) seen = true;
-  } catch (e) {}
-  if (seen ||conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "") ||
-      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    intro.parentNode.removeChild(intro);
-    return;
-  }
-  try { sessionStorage.setItem("ah_intro", "1"); } catch (e) {}
-  var root = document.documentElement;
-  root.classList.add("intro-on");
-  intro.hidden = false;
-  var finished = false;
-  function finish() {
-    if (finished) return;
-    finished = true;
-    intro.classList.add("is-leaving");
-    root.classList.remove("intro-on");
-    document.dispatchEvent(new CustomEvent("ah:introdone"));
-    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 800);
-  }
-  window.AH_INTRO_PENDING = function () { return !finished; };
-  video.addEventListener("ended", function () { setTimeout(finish, 400); }); // let the final logo + tagline read
-  video.addEventListener("error", finish);
-  setTimeout(finish, 6000); // safety net (the film is ~2.7s): a stalled download never traps anyone on the intro
-  video.src = "https://res.cloudinary.com/nidqayoe/video/upload/v1795103021/antique-home/site/intro.mp4";
-  video.muted = false;
-  var p = video.play();
-  if (p && p.catch) p.catch(function () {
-    // No sound allowed yet: play muted.
-    video.muted = true;
-    var q = video.play();
-    // A cold first load can reject play() before any data arrives:
-    // retry once the video can actually play, and only then give up.
-    if (q && q.catch) q.catch(function () {
-      video.addEventListener("canplay", function () {
-        var r = video.play();
-        if (r && r.catch) r.catch(finish);
-      }, { once: true });
-    });
-  });
-})();
-</script>
+<script src="/js/intro.js" data-inline></script>
 
 <section class="hero" id="hero">
   <div class="hero__media">

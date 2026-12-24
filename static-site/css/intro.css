@@ -1,0 +1,54 @@
+/* Brand intro (index.html only, see js/intro.js). Drawn in code: no video, no
+   image, nothing to download. Two walnut-and-brass doors carry the backdrop;
+   gold dust spins into a vase on the canvas, turns into the wordmark, and the
+   doors swing open on the hero. */
+.intro-on, .intro-on body{ overflow:hidden; }
+.intro{ position:fixed; inset:0; z-index:10000; overflow:hidden; perspective:1500px; direction:ltr; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.intro[hidden]{ display:none; }
+.intro canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+
+/* the doors */
+.intro__door{ position:absolute; top:0; bottom:0; width:50.1%; background:#130F0B; will-change:transform; backface-visibility:hidden; }
+.intro__door--l{ left:0; transform-origin:0 50%; background:radial-gradient(120% 60% at 100% 46%, #33251A 0%, #1D150E 48%, #130F0B 100%); }
+.intro__door--r{ right:0; transform-origin:100% 50%; background:radial-gradient(120% 60% at 0% 46%, #33251A 0%, #1D150E 48%, #130F0B 100%); }
+.intro__door::before, .intro__door::after{
+  content:""; position:absolute; left:9%; right:9%; border:1px solid rgba(201,180,138,.34);
+  box-shadow:0 0 0 5px rgba(12,8,5,.35), 0 0 0 6px rgba(201,180,138,.14), inset 0 0 40px rgba(0,0,0,.35);
+  opacity:0; transition:opacity 1.1s ease;
+}
+.intro__door::before{ top:5%; height:62%; border-radius:50% 50% 0 0 / 30% 30% 0 0; }
+.intro__door::after{ bottom:5%; height:22%; }
+.intro.is-doors .intro__door::before, .intro.is-doors .intro__door::after{ opacity:1; }
+.intro.is-mark .intro__door::before, .intro.is-mark .intro__door::after{ opacity:.5; }
+.intro__pull{ position:absolute; top:69.2%; width:46px; height:2px; background:linear-gradient(90deg,#8E7345,#F1E3C4,#A8875A); opacity:0; transition:opacity .9s ease; }
+.intro__door--l .intro__pull{ right:9%; } .intro__door--r .intro__pull{ left:9%; }
+.intro.is-doors .intro__pull{ opacity:.9; }
+
+/* the light behind the doors, first as a hairline between them */
+.intro__seam{ position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:#FFF3D6; box-shadow:0 0 26px 7px rgba(255,222,160,.75), 0 0 90px 26px rgba(227,190,120,.4); transform:scaleY(0); opacity:0; }
+.intro.is-open .intro__seam{ animation:introSeam .95s ease-out both; }
+@keyframes introSeam{ 0%{ transform:scaleY(0); opacity:1; } 34%{ transform:scaleY(1); opacity:1; } 62%{ transform:scaleY(1) scaleX(5); opacity:.55; } 100%{ transform:scaleY(1) scaleX(9); opacity:0; } }
+.intro.is-open .intro__door{ transition:transform 1.35s cubic-bezier(.7,.02,.2,1) .26s; }
+.intro.is-open .intro__door--l{ transform:rotateY(96deg); }
+.intro.is-open .intro__door--r{ transform:rotateY(-96deg); }
+
+/* the emblem */
+.intro__mark{ --mw:min(88vw,560px,62vh); position:absolute; left:50%; top:50%; width:var(--mw); transform:translate(-50%,-50%); text-align:center; color:#E3D5BC; transition:opacity .3s ease; }
+.intro.is-open .intro__mark{ opacity:0; }
+.intro__orn{ display:block; width:78%; margin:0 auto; overflow:visible; }
+.intro__orn path{ fill:none; stroke:#CDB88C; stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:0; }
+.intro.is-mark .intro__orn path{ opacity:1; stroke-dashoffset:0; transition:stroke-dashoffset 1s cubic-bezier(.45,.05,.2,1) var(--w,0s), opacity .01s linear var(--w,0s); }
+.intro__orn--b{ transform:scaleY(-1); }
+.intro__name{ margin:.26em 0 .12em; font:600 calc(var(--mw)*.118)/1 "Cormorant Garamond","Times New Roman",Georgia,serif; letter-spacing:.035em; white-space:nowrap; }
+.intro__name span{ display:inline-block; opacity:0; background:linear-gradient(105deg,#C9B48A 0%,#E3D5BC 34%,#FFF8E6 50%,#D9C294 64%,#B89A66 100%) 100% 0/320% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
+.intro.is-mark .intro__name span{ opacity:1; background-position:0 0; transition:opacity .34s ease calc(var(--i)*26ms), background-position 1.25s ease calc(.12s + var(--i)*34ms); }
+.intro__tag{ display:flex; align-items:center; justify-content:center; gap:16px; margin:0 0 1.15em; font:400 calc(var(--mw)*.03)/1.4 "Jost","Helvetica Neue",Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; }
+.intro__tag b{ font-weight:400; margin-right:-.34em; opacity:0; transform:translateY(7px); }
+.intro__tag i{ width:48px; height:1px; background:#CDB88C; transform:scaleX(0); }
+.intro.is-mark .intro__tag b{ opacity:1; transform:none; transition:opacity .6s ease .3s, transform .6s ease .3s; }
+.intro.is-mark .intro__tag i{ transform:none; transition:transform .7s ease .35s; }
+
+/* the hero holds its breath until the doors move, then settles into place */
+.intro-on .reveal{ animation-play-state:paused !important; }
+.intro-on .hero__media{ transform:scale(1.16); }
+.hero__media{ transition:transform 1.9s cubic-bezier(.2,.7,.2,1); }
