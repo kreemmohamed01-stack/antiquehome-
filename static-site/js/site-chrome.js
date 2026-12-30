@@ -399,7 +399,7 @@
               <div class="qty" role="group" aria-label="${t("quantityForItem", "Quantity for {name}").replace("{name}", cartLineName(l))}">
                 <button type="button" class="qty__btn" data-step="-1" data-qty-id="${l.id}" aria-label="Decrease quantity"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8" x2="13" y2="8"></line></svg></button>
                 <span class="qty__num">${l.qty}</span>
-                <button type="button" class="qty__btn" data-step="1" data-qty-id="${l.id}" aria-label="Increase quantity"${l.max != null && l.qty >= l.max ? " disabled" : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="3" x2="8" y2="13"></line><line x1="3" y1="8" x2="13" y2="8"></line></svg></button>
+                <button type="button" class="qty__btn" data-step="1" data-qty-id="${l.id}" aria-label="Increase quantity"${l.max != null && l.qty >= l.max ? ' aria-disabled="true"' : ""}><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="8" y1="3" x2="8" y2="13"></line><line x1="3" y1="8" x2="13" y2="8"></line></svg></button>
               </div>
             </div>
           </div>

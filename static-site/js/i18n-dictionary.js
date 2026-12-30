@@ -187,6 +187,11 @@ window.AH_DICTIONARY = {
   // ---- checkout page (checkout.js builds the entire page dynamically) ----
   continueShoppingArrow: "متابعة التسوق",
   secureCheckout: "دفع آمن",
+  completeOrderTitle: "أكمل طلبك",
+  completeOrderLead: "خطوة واحدة تفصلك عن قطعتك الجديدة.",
+  stepShipping: "الشحن",
+  stepPayment: "الدفع",
+  stepReview: "المراجعة",
   contactInfoHeading: "١. معلومات التواصل",
   contactInfoSub: "سنستخدم هذه البيانات لإبقائك على اطلاع بحالة طلبك.",
   emailPlaceholder2: "البريد الإلكتروني",

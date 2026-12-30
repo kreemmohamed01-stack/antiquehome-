@@ -208,6 +208,13 @@
         </span>
       </header>
 
+      <div class="chk__intro">
+        <p class="chk__kicker">${t("secureCheckout", "Secure Check Out")}</p>
+        <h1 class="chk__title">${t("completeOrderTitle", "Complete Your Order")}</h1>
+        <p class="chk__lead">${t("completeOrderLead", "One step closer to your next timeless piece.")}</p>
+        <ol class="chk__steps"><li>${t("stepShipping", "Shipping")}</li><li>${t("stepPayment", "Payment")}</li><li>${t("stepReview", "Review")}</li></ol>
+      </div>
+
       <div class="chk__wrap">
         <div class="chk__col chk__col--left">
           <section class="chk__card${rvClass()}"${rvAttr()}>
