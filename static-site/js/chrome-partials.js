@@ -350,10 +350,10 @@
       </a>
 
       <ul class="dw-trust">
-        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6.4" y="14" width="19.2" height="14" rx="2.4"></rect><path d="M10.8 14V10a5.2 5.2 0 0 1 10.4 0v4"></path><circle cx="16" cy="21" r="1.6"></circle></svg></span><span data-i18n-html="dwTrustSecurePayment">Secure<br />Payment</span></li>
-        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.4 27 7.6v8.2c0 6.6-4.5 11-11 13.2C9.5 26.8 5 22.4 5 15.8V7.6Z"></path><polyline points="11.4,16.2 14.8,19.6 21,12.6"></polyline></svg></span><span data-i18n-html="dwTrustPremiumQuality">Premium<br />Quality</span></li>
-        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4.4 9.8A12 12 0 1 1 4 16"></path><polyline points="4.4,4.2 4.4,9.8 10,9.8"></polyline></svg></span><span data-i18n-html="dwTrustEasyReturns">Easy<br />Returns</span></li>
-        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 17v-2a10 10 0 0 1 20 0v2"></path><rect x="4.4" y="17" width="6" height="8" rx="2"></rect><rect x="21.6" y="17" width="6" height="8" rx="2"></rect><path d="M26 25v1.4a3 3 0 0 1-3 3h-4.6"></path></svg></span><span data-i18n-html="dwTrustSupport">24/7<br />Support</span></li>
+        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6.4" y="14" width="19.2" height="14" rx="2.4"></rect><path d="M10.8 14V10a5.2 5.2 0 0 1 10.4 0v4"></path><circle cx="16" cy="21" r="1.6"></circle></svg></span><span data-i18n-html="dwTrustSecurePayment">Secure <br />Payment</span></li>
+        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.4 27 7.6v8.2c0 6.6-4.5 11-11 13.2C9.5 26.8 5 22.4 5 15.8V7.6Z"></path><polyline points="11.4,16.2 14.8,19.6 21,12.6"></polyline></svg></span><span data-i18n-html="dwTrustPremiumQuality">Premium <br />Quality</span></li>
+        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4.4 9.8A12 12 0 1 1 4 16"></path><polyline points="4.4,4.2 4.4,9.8 10,9.8"></polyline></svg></span><span data-i18n-html="dwTrustEasyReturns">Easy <br />Returns</span></li>
+        <li><span class="dw-trust__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 17v-2a10 10 0 0 1 20 0v2"></path><rect x="4.4" y="17" width="6" height="8" rx="2"></rect><rect x="21.6" y="17" width="6" height="8" rx="2"></rect><path d="M26 25v1.4a3 3 0 0 1-3 3h-4.6"></path></svg></span><span data-i18n-html="dwTrustSupport">24/7 <br />Support</span></li>
       </ul>
     </div>
   </aside>
