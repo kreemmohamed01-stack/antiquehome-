@@ -36,37 +36,4 @@
   scan(document);
   new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType !== 1) return; if (n.matches(BTN)) dress(n); scan(n); }))).observe(document.body, { childList: true, subtree: true });
 
-  /* ---- categories on scroll ---- */
-  const sec = document.getElementById("categories");
-  if (!sec || still || !("IntersectionObserver" in window)) return;
-  const tiles = [...sec.querySelectorAll(".cat")], head = sec.querySelector(".cats__head");
-  tiles.forEach((t, i) => {
-    t.classList.remove("rv", "rv--left", "in"); t.removeAttribute("data-rv");
-    const col = i % 3;
-    t.style.setProperty("--dx", [-46, 0, 46][col] + "px");
-    t.style.setProperty("--rot", [-6, 0, 6][col] + "deg");
-  });
-  sec.classList.add("lx-cats");
-  const clamp = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
-  let live = false, ticking = false;
-  const frame = () => {
-    ticking = false;
-    const vh = innerHeight;
-    // read everything first, then write
-    const rows = tiles.map((t) => [t.parentElement, t, t.offsetTop, t.offsetHeight]);
-    const base = sec.querySelector(".cats__rows").getBoundingClientRect().top, hr = head.getBoundingClientRect();
-    const wrap = sec.querySelector(".cats__rows");
-    rows.forEach(([, t, , h], i) => {
-      const top = base + t.offsetTop - (t.offsetParent === wrap ? 0 : wrap.offsetTop);
-      const p = clamp((vh - top - (i % 3) * vh * .05) / (vh * .42));
-      t.style.setProperty("--p", (1 - Math.pow(1 - p, 3)).toFixed(3));
-      t.style.setProperty("--q", Math.max(-1, Math.min(1, (top + h / 2 - vh / 2) / vh)).toFixed(3));
-    });
-    sec.style.setProperty("--hp", clamp((vh - hr.top) / (vh + hr.height * .5)).toFixed(3));
-  };
-  const req = () => { if (live && !ticking) { ticking = true; requestAnimationFrame(frame); } };
-  sec.querySelector(".cats__rows").style.position = "relative";
-  new IntersectionObserver((es) => { live = es[0].isIntersecting; req(); }, { rootMargin: "20% 0px" }).observe(sec);
-  addEventListener("scroll", req, { passive: true });
-  addEventListener("resize", req, { passive: true });
 })();

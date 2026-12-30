@@ -257,7 +257,13 @@
       if (stage) stage.innerHTML = `<p class="arr3d__loading">New arrivals are on their way — check back soon.</p>`;
       return;
     }
-    mountArrivals(products);
+    if (window.AH_GALLERY) window.AH_GALLERY(stage, products.map((p, i) =>
+      arrCard(p, i, products.length).replace("</article>", `<div class="gal__meta">${arrInfo(p)}</div></article>`)).join(""));
+    else mountArrivals(products);
+    // the words on each card follow a language switch
+    document.addEventListener("ah:langchange", () => document.querySelectorAll(".gal__meta .arr3d__add span").forEach((el) => {
+      el.textContent = AH_I18N.getLang() === "ar" ? "أضف للسلة" : "Add to Cart";
+    }));
   }
 
   // Product names already on the page follow a language switch in place

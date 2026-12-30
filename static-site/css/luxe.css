@@ -19,17 +19,5 @@ html[dir="rtl"] .lx-btn{ font-weight:400 !important; }
 /* light surfaces fill dark, dark buttons fill gold */
 .lx-btn.lx-light{ --lx-fill:#1C1611; --lx-ink:#F6F1E8; }
 
-/* ---------- categories: each tile rises, straightens and opens its picture as you scroll (--p: 0 → 1) ---------- */
-.lx-cats .cat{ --p:0; --q:0; --dx:0px; --rot:0deg; transition:box-shadow .7s !important;
-  transform: translate3d(calc(var(--dx) * (1 - var(--p))), calc(70px * (1 - var(--p))), 0) rotate(calc(var(--rot) * (1 - var(--p)))) scale(calc(.86 + .14 * var(--p))) !important;
-  opacity: calc(.15 + .85 * var(--p)) !important; }
-.lx-cats .cat__media{ clip-path: inset(calc(24% * (1 - var(--p))) calc(18% * (1 - var(--p))) round 2px); }
-.lx-cats .cat__media img{ translate:0 calc(var(--q) * -7%); scale:1.16; }
-.lx-cats .cat::before{ clip-path: inset(0 calc(50% * (1 - var(--p)))); }
-.lx-cats .cat__name, .lx-cats .cat__no{ translate:0 calc(18px * (1 - var(--p))); opacity:var(--p); }
-.lx-cats .cats__rows .cat{ border-radius:2px; }
-.lx-cats .cats__rows .cat::before{ border-radius:0; }
-.lx-cats .cats__bg img{ scale:calc(1.2 - .2 * var(--hp, 1)); }
-
 /* hero button: readable over the moving film */
 .hero .cta.lx-btn{ border:1px solid rgba(227,213,188,.75); background:rgba(23,18,14,.34); font-size:10px; min-width:196px; padding:15px 20px; }
