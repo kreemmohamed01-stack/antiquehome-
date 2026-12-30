@@ -14,12 +14,15 @@
     qty: 1,
     fav: false,
     lightboxOpen: false,
-    openAcc: null,
+    openAcc: 0,
     activeIdx: 0,
     added: false,
   };
 
   let product = null;
+  let related = [];
+  const L = (en, ar) => (window.AH_I18N && AH_I18N.getLang() === "ar" ? ar : en);
+  const WHATSAPP = "201105288355";
   let siteSale = { active: false, percent: 0, label: "" };
   // Scroll-reveal only plays on the page's first render — render() runs
   // again on every quantity/color/size click, and replaying the fade-in
@@ -174,7 +177,7 @@
           <span>${acc.title}</span>
           <span class="acc__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"></line><line x1="2" y1="8" x2="14" y2="8"></line></svg></span>
         </button>
-        <div class="acc__body" style="max-height:${state.openAcc === i ? "400px" : "0px"}">
+        <div class="acc__body" style="max-height:${state.openAcc === i ? "900px" : "0px"}">
           <p style="white-space:pre-line">${acc.body}</p>
         </div>
       </div>`
@@ -248,7 +251,7 @@
                 : ""
             }
 
-            <div class="pdp__rating${rvClass()}"${rvAttr(0.18)}>
+            <div class="pdp__rating${rvClass()}"${rvAttr(0.18)}${Number(product.review_count) ? "" : " hidden"}>
               <span class="pdp__stars" aria-hidden="true">${stars}</span>
               <span class="pdp__rating-num">${Number(product.rating || 0).toFixed(1)}</span>
               <span class="pdp__rating-count">(${product.review_count || 0} ${t("reviews", "reviews")})</span>
@@ -287,9 +290,16 @@
               </button>
             </div>
 
+            <div class="pdp__two">
+              ${st === "out" ? "" : `<button type="button" class="pdp-now" id="pdpBuyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg><span>${L("Buy Now", "اشتري الآن")}</span></button>`}
+              <a class="pdp-wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(L(`Hi! I'd like to order "${product.name}".`, `مرحباً، عايزة أطلب "${pname}".`) + "\n" + location.href)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>${L("Order on WhatsApp", "اطلبي على واتساب")}</span></a>
+            </div>
+
             <ul class="pdp__trust">
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h16v13H3zM19 14h6l4 5v3H19"></path><circle cx="9" cy="24" r="2.4"></circle><circle cx="23" cy="24" r="2.4"></circle></svg><span>${L("Delivery<br />Across Egypt", "توصيل<br />لكل مصر")}</span></li>
               <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.4 9.8A12 12 0 1 1 4 16"></path><polyline points="4.4,4.2 4.4,9.8 10,9.8"></polyline></svg><span>${t("easyReturns", "Easy Returns<br />Within 14 Days")}</span></li>
               <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6.4" y="14" width="19.2" height="14" rx="2.4"></rect><path d="M10.8 14V10a5.2 5.2 0 0 1 10.4 0v4"></path><circle cx="16" cy="21" r="1.6"></circle></svg><span>${t("securePayment", "Secure Payment<br />100% Safe")}</span></li>
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 15a11 11 0 0 1-16.3 9.6L4 27l2.7-6.8A11 11 0 1 1 28 15z"></path></svg><span>${L("WhatsApp<br />Support", "مساعدة على<br />واتساب")}</span></li>
             </ul>
 
             <span class="pdp__rule" aria-hidden="true"></span>
@@ -309,6 +319,21 @@
           </ul>
         </section>
       </div>
+
+      ${related.length ? `<section class="pdp__rel">
+        <h2>${L("You may also like", "ممكن يعجبك كمان")}</h2>
+        <div class="pdp__rel-row">${related.map((r) => `<a href="/product/${encodeURIComponent(r.slug)}">
+            <img src="${cldUrl((r.image_urls || [])[0] || "", 500)}" alt="" loading="lazy" decoding="async" />
+            <span>${window.AH_I18N ? AH_I18N.productName(r) : r.name}</span>
+            <b>EGP ${Number(effectiveSalePercent(r, siteSale) > 0 ? priceWithSale(r.price, effectiveSalePercent(r, siteSale)) : r.price).toLocaleString("en-US")}</b>
+          </a>`).join("")}</div>
+      </section>` : ""}
+
+      ${st === "out" ? "" : `<div class="pdp__bar" id="pdpBar">
+        <img src="${cldUrl(activeImg, 120)}" alt="" />
+        <div><b>${pname}</b><span>EGP ${price.toLocaleString("en-US")}</span></div>
+        <button type="button" id="pdpBarBtn">${L("Add to Cart", "أضف للسلة")}</button>
+      </div>`}
 
       <div class="pdp-lightbox" id="pdpLightbox" data-open="${state.lightboxOpen ? "true" : "false"}" aria-hidden="${!state.lightboxOpen}">
         <button type="button" class="pdp-lightbox__scrim" id="pdpLightboxScrim" tabindex="-1" aria-label="Close zoom"></button>
@@ -475,7 +500,13 @@
     qtyDec && qtyDec.addEventListener("click", () => setQty(state.qty - 1));
     qtyInc && qtyInc.addEventListener("click", () => setQty(state.qty + 1));
 
+    let buyNow = false;
     const addBtn = document.getElementById("pdpAddBtn");
+    const buyBtn = document.getElementById("pdpBuyBtn");
+    const barBtn = document.getElementById("pdpBarBtn");
+    buyBtn && buyBtn.addEventListener("click", () => { buyNow = true; addBtn.click(); buyNow = false; });
+    barBtn && barBtn.addEventListener("click", () => addBtn.click());
+    showBar();
     addBtn &&
       addBtn.addEventListener("click", () => {
         const variants = product.variants || [];
@@ -498,6 +529,7 @@
 
         const ok = Cart.add({ id, name: product.name, nameAr: product.name_ar || "", price, image: splitFocal(imgs[0]).src, variant: variantLabel, weightKg: product.weight_kg ? Number(product.weight_kg) : 0, max: Number(stockQty) || 0 }, state.qty);
         if (!ok) return;
+        if (buyNow) { location.href = "/checkout.html"; return; }
         state.added = true;
         render();
         setTimeout(() => {
@@ -547,6 +579,30 @@
     lbImg && lbImg.addEventListener("click", closeLightbox);
   }
 
+  // phones: the buy bar appears once the real button has scrolled off the top
+  function showBar() {
+    const bar = document.getElementById("pdpBar"), add = document.getElementById("pdpAddBtn");
+    if (bar && add) bar.classList.toggle("is-on", add.getBoundingClientRect().bottom < 0);
+  }
+  addEventListener("scroll", showBar, { passive: true });
+
+  // "You may also like": fetched only when the visitor gets near the end (cached list)
+  function loadRelated() {
+    const mark = document.querySelector(".pdp__story");
+    if (!mark) return;
+    const io = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      try {
+        const all = (await API.get("/api/products?status=active&view=home")).filter((p) => p.id !== product.id);
+        const same = all.filter((p) => p.category_id === product.category_id);
+        related = same.concat(all.filter((p) => p.category_id !== product.category_id)).slice(0, 6);
+        render();
+      } catch {}
+    }, { rootMargin: "600px 0px" });
+    io.observe(mark);
+  }
+
   async function init() {
     if (!slug) {
       renderNotFound();
@@ -563,6 +619,7 @@
       // slug, not the numeric category_id we have here) fill in after,
       // patching only the small <nav> so nothing re-animates.
       render();
+      loadRelated();
       try {
         let pool = await API.get("/api/products?status=active&view=nav");
         pool = pool.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
