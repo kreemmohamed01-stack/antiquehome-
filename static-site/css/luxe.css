@@ -31,8 +31,13 @@ html[dir="rtl"] .lx-btn{ font-weight:400 !important; }
 .hero .cta.lx-btn *{ text-shadow:none; }
 /* 2. a calm one-line header: language lives in the menu */
 .header .lang-btn{ display:none !important; }
-/* 3. no moving strip, no music button, a smaller WhatsApp */
-.promo-bar, .music-toggle{ display:none !important; }
+/* 3. no music button, a smaller WhatsApp */
+.music-toggle{ display:none !important; }
+/* trust line: still, small, one row */
+.promo-bar__text{ width:auto; justify-content:center; animation:none; padding:8px 6px; font-style:normal; font-size:clamp(10px,2.9vw,12.5px); letter-spacing:.03em; }
+.promo-bar__text > span{ padding:0; }
+.promo-bar__text > span::before, .promo-bar__text > span + span{ display:none; }
+.promo-bar__dot{ margin:0 clamp(8px,2.4vw,18px); }
 .whatsapp-float{ width:40px !important; height:40px !important; bottom:16px !important; }
 /* 4. shop: products show sooner */
 @media (max-width:767px){
