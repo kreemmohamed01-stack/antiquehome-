@@ -206,7 +206,7 @@
   line-height:1;
   text-shadow: 0 1px 8px rgba(0,0,0,.4);
 }
-.arr3d__no em{ font-style:normal; font-size: 26px; font-weight:500; }
+.arr3d__no em{ font-style:normal; font-size: 26px; font-weight:400; }
 .arr3d__no i{ width:16px; height:1px; background: #F1DDB0; }
 .arr3d__no small{ font-size: 14px; color: rgba(255,253,248,.8); }
 
@@ -263,7 +263,7 @@
   font-size: 15px;
   font-weight:400;
   letter-spacing:.22em;
-  font-weight:500;
+  font-weight:400;
   color: #8A6A43;
 }
 .arr3d__add{

@@ -31,7 +31,7 @@
 .about__heroTitle{
   margin:0 0 10px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size: clamp(17px, 4.6vw, 46px);
   line-height:1.14;
   color: var(--ink-900);
@@ -90,7 +90,7 @@
 .about__journeyTitle{
   margin:0 0 10px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size: clamp(14px, 3.6vw, 36px);
   line-height:1.18;
   color: var(--ink-900);
@@ -117,7 +117,7 @@
 .about__stats li{ display:flex; flex-direction:column; gap:1px; min-width:0; }
 .about__stats strong{
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size: clamp(13px, 3.4vw, 32px);
   color: var(--ink-900);
   line-height:1;
@@ -162,7 +162,7 @@
 .about__philosophyTitle{
   margin:0 0 10px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size: clamp(14px, 3.6vw, 36px);
   line-height:1.18;
   color: var(--ink-900);
@@ -251,7 +251,7 @@
 .about__features h3{
   margin:0;
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size: clamp(8.5px, 1.9vw, 14.5px);
   color: var(--ink-900);
   line-height:1.25;
@@ -290,7 +290,7 @@
 .about__ctaTitle{
   margin:0 0 8px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size: clamp(15px, 3.8vw, 38px);
   line-height:1.18;
   color: var(--ink-900);

@@ -62,7 +62,7 @@
   align-items:center;
   gap:8px;
   font-size:12px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.02em;
   color: var(--ink-900);
   order:1;
@@ -80,14 +80,14 @@
 }
 .chk__brand-name{
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size:19px;
   letter-spacing:.16em;
   color: var(--ink-900);
 }
 .chk__brand-sub{
   font-size:8px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.3em;
   color: var(--gold-deep);
   margin-top:2px;
@@ -98,7 +98,7 @@
   align-items:center;
   gap:6px;
   font-size:11.5px;
-  font-weight:500;
+  font-weight:400;
   color: var(--ink-600);
   order:2;
 }
@@ -155,7 +155,7 @@
 .chk__heading{
   margin:0 0 4px;
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size:19px;
   color: var(--ink-900);
 }
@@ -284,9 +284,9 @@
 }
 .chk__radioIco{ color: var(--ink-900); margin-bottom:4px; }
 .chk__radioIco svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
-.chk__radioCard strong{ font-family: var(--serif); font-weight:600; font-size:14.5px; color: var(--ink-900); }
+.chk__radioCard strong{ font-family: var(--serif); font-weight:400; font-size:14.5px; color: var(--ink-900); }
 .chk__radioMeta{ font-size:11.5px; color: var(--ink-600); }
-.chk__radioPrice{ font-size:12.5px; font-weight:600; color: #85683D; margin-top:2px; }
+.chk__radioPrice{ font-size:12.5px; font-weight:400; color: #85683D; margin-top:2px; }
 
 /* =========================================================
    ORDER SUMMARY — items
@@ -307,7 +307,7 @@
 
 .chk__itemBody{ flex:1; min-width:0; }
 .chk__itemTop{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.chk__itemTop h3{ margin:0; font-family: var(--serif); font-weight:600; font-size:14.5px; color: var(--ink-900); }
+.chk__itemTop h3{ margin:0; font-family: var(--serif); font-weight:400; font-size:14.5px; color: var(--ink-900); }
 .chk__itemTop p{ margin:2px 0 0; font-size:11.5px; color: var(--ink-400); }
 .chk__itemRemove{
   flex:none;
@@ -321,8 +321,8 @@
 
 .chk__itemBottom{ display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
 .chk__itemQty{ transform:scale(.92); transform-origin:left center; }
-.chk__itemPrice{ font-size:13px; font-weight:600; color: var(--ink-900); }
-.chk__itemPrice b{ font-weight:600; }
+.chk__itemPrice{ font-size:13px; font-weight:400; color: var(--ink-900); }
+.chk__itemPrice b{ font-weight:400; }
 
 /* reuse the site's .qty control */
 .qty{
@@ -340,7 +340,7 @@
   color: var(--ink-900);
 }
 .qty__btn svg{ width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
-.qty__num{ min-width:22px; text-align:center; font-size:12.5px; font-weight:500; color: var(--ink-900); }
+.qty__num{ min-width:22px; text-align:center; font-size:12.5px; font-weight:400; color: var(--ink-900); }
 
 /* ---------- promo ---------- */
 
@@ -369,7 +369,7 @@
   background: var(--champagne);
   color: var(--ink-900);
   font-size:12px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.03em;
   cursor:pointer;
   transition: background .25s ease;
@@ -386,8 +386,8 @@
   margin-top:10px; padding-top:12px;
   border-top:1px solid rgba(43,36,28,.1);
 }
-.chk__totalsFinal span{ font-family: var(--serif); font-weight:600; font-size:17px; color: var(--ink-900); }
-.chk__totalsFinal strong{ font-size:19px; font-weight:700; color: var(--ink-900); }
+.chk__totalsFinal span{ font-family: var(--serif); font-weight:400; font-size:17px; color: var(--ink-900); }
+.chk__totalsFinal strong{ font-size:19px; font-weight:500; color: var(--ink-900); }
 
 /* =========================================================
    RIGHT — promo panel
@@ -421,13 +421,13 @@
 .chk__promoPanel h3{
   margin:0 0 14px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size: clamp(22px, 4.4vw, 28px);
   line-height:1.2;
 }
 .chk__promoBrand{
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size:15px;
   letter-spacing:.2em;
   color: var(--champagne);
@@ -482,7 +482,7 @@
   transform: scale(1.35);
 }
 .chk__payRow-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-.chk__payRow-body strong{ font-size:13.5px; font-weight:600; color: var(--ink-900); }
+.chk__payRow-body strong{ font-size:13.5px; font-weight:400; color: var(--ink-900); }
 .chk__payRow-body small{ font-size:11px; font-weight:300; color: var(--ink-500); }
 .chk__payRow-tag{
   flex:none;
@@ -491,7 +491,7 @@
   background: rgba(217,174,99,.22);
   color: var(--gold-deep);
   font-size:10px;
-  font-weight:700;
+  font-weight:500;
   letter-spacing:.04em;
 }
 .chk__payRow-dot{
@@ -522,7 +522,7 @@
 .chk__instapayInfo-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .chk__instapayInfo-row span{ font-size:11.5px; color: var(--ink-500); font-weight:300; }
 .chk__instapayInfo-val{ display:flex; align-items:center; gap:6px; }
-.chk__instapayInfo-val strong{ font-size:14px; font-weight:700; color: var(--ink-900); letter-spacing:.01em; text-transform:capitalize; }
+.chk__instapayInfo-val strong{ font-size:14px; font-weight:500; color: var(--ink-900); letter-spacing:.01em; text-transform:capitalize; }
 .chk__copyBtn{
   flex:none;
   width:26px; height:26px;
@@ -542,7 +542,7 @@
    above and a hint below, matching the reference's InstaPay detail form ---- */
 .chk__fieldLabeled{ display:block; margin-bottom:14px; }
 .chk__fieldLabeled:last-child{ margin-bottom:0; }
-.chk__fieldLabel{ display:block; font-size:12.5px; font-weight:600; color: var(--ink-900); margin-bottom:7px; }
+.chk__fieldLabel{ display:block; font-size:12.5px; font-weight:400; color: var(--ink-900); margin-bottom:7px; }
 .chk__fieldInput{
   display:flex;
   align-items:center;
@@ -600,10 +600,10 @@
 }
 .chk__payIco{ color: var(--ink-900); }
 .chk__payIco svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
-.chk__payLabel{ font-size:11.5px; font-weight:600; color: var(--ink-900); line-height:1.25; }
+.chk__payLabel{ font-size:11.5px; font-weight:400; color: var(--ink-900); line-height:1.25; }
 .chk__payLogo{
   font-family: var(--sans);
-  font-weight:700;
+  font-weight:500;
   font-size:13px;
   letter-spacing:-.01em;
 }
@@ -637,7 +637,7 @@
   margin-top:8px;
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.1em;
   text-transform:uppercase;
   color: var(--gold-deep);
@@ -662,7 +662,7 @@
 }
 .chk__instapayBtn span{
   font-family: var(--sans);
-  font-weight:700;
+  font-weight:500;
   font-size:15px;
   background: linear-gradient(90deg, #7b2ff7, #f107a3);
   -webkit-background-clip:text;
@@ -678,7 +678,7 @@
 .chk__payPerks strong{ display:block; font-size:11.5px; color: var(--ink-900); }
 .chk__payPerks span{ font-size:10.5px; color: var(--ink-400); }
 
-.chk__cardTitle{ margin:0 0 12px; font-size:13px; font-weight:600; color: var(--ink-900); }
+.chk__cardTitle{ margin:0 0 12px; font-size:13px; font-weight:400; color: var(--ink-900); }
 
 /* InstaPay transfer details — the account the customer sends money to,
    shown plainly so it's easy to copy before entering their own reference
@@ -699,7 +699,7 @@
 }
 .chk__instapayRow:last-child{ border-bottom:0; }
 .chk__instapayRow span{ font-size:11.5px; color: var(--ink-600); font-weight:300; }
-.chk__instapayRow strong{ font-size:13px; color: var(--ink-900); font-weight:600; letter-spacing:.02em; }
+.chk__instapayRow strong{ font-size:13px; color: var(--ink-900); font-weight:400; letter-spacing:.02em; }
 
 /* =========================================================
    ADDITIONAL NOTES / AGREE / SUBMIT
@@ -743,7 +743,7 @@
   color: var(--paper-card);
   font-family: var(--sans);
   font-size:13px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.02em;
   cursor:pointer;
   transition: background .3s ease;
@@ -790,5 +790,5 @@
 
 /* Bag changed because of live stock (sold-out pieces removed / trimmed) */
 .chk__stockNotice{ margin:0 0 14px; padding:12px 14px; border:1px solid #D9A441; background:#FBF4E4; color: var(--ink-900); font-size:12.5px; line-height:1.55; }
-.chk__stockNotice strong{ display:block; font-weight:600; margin-bottom:4px; }
+.chk__stockNotice strong{ display:block; font-weight:400; margin-bottom:4px; }
 .chk__stockNotice ul{ margin:0; padding-inline-start:18px; }

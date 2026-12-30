@@ -50,7 +50,7 @@ html[dir="rtl"] .headline,
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
 html[dir="rtl"] h3{
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
 }
 /* uppercase tracking (kickers, nav labels) reads as awkward gaps
@@ -423,7 +423,7 @@ a{ color:inherit; text-decoration:none; }
 .lang-btn__label{
   font-family: var(--sans);
   font-size:9.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.04em;
   white-space:nowrap;
 }

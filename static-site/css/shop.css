@@ -233,7 +233,7 @@
   margin:0 0 8px;
   font-family: var(--sans);
   font-size:10px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.22em;
   text-transform:uppercase;
   color: var(--champagne,#E3D5BC);
@@ -241,7 +241,7 @@
 .shop-hero__title{
   margin:0 0 10px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size: clamp(38px, 12vw, 56px);
   line-height:1.04;
   color:#fff;
@@ -325,7 +325,7 @@
 }
 
 .catrail__item--active .catrail__ico{ border-color: var(--gold-deep); box-shadow:0 0 0 2px rgba(185,149,91,.18); }
-.catrail__item--active .catrail__label{ color: #7A6040; font-weight:500; } /* darker gold: AA contrast */
+.catrail__item--active .catrail__label{ color: #7A6040; font-weight:400; } /* darker gold: AA contrast */
 
 @media (min-width: 700px){
   .catrail{ padding:24px 0; }
@@ -431,7 +431,7 @@
   flex:none;
   font-family: var(--sans);
   font-size:10px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.16em;
   text-transform:uppercase;
   color: var(--ink-400);
@@ -446,7 +446,7 @@
   color: var(--ink-600);
   font-family: var(--sans);
   font-size:11.5px;
-  font-weight:500;
+  font-weight:400;
   white-space:nowrap;
   text-decoration:none;
   transition: border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
@@ -493,7 +493,7 @@
 .shop-banner__title{
   margin:0 0 8px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-style:italic;
   font-size: clamp(20px, 7vw, 30px);
   line-height:1.08;
@@ -561,7 +561,7 @@
   color: var(--ink-900);
   font-family: var(--sans);
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.12em;
   text-transform:uppercase;
   cursor:pointer;
@@ -722,7 +722,7 @@
     margin-bottom:16px;
     font-family: var(--sans);
     font-size:12px;
-    font-weight:600;
+    font-weight:400;
     letter-spacing:.1em;
     text-transform:uppercase;
   }
@@ -748,7 +748,7 @@
   margin:0 0 14px;
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.16em;
   text-transform:uppercase;
   color: var(--ink-900);
@@ -762,7 +762,7 @@
 }
 .filters__cats a svg{ width:12px; height:9px; fill:none; stroke:var(--gold-deep); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; opacity:0; }
 .filters__cats a:hover{ color: var(--ink-900); }
-.filters__cats li.is-active a{ color: #7A6040; font-weight:500; } /* darker gold: AA contrast */
+.filters__cats li.is-active a{ color: #7A6040; font-weight:400; } /* darker gold: AA contrast */
 .filters__cats li.is-active a svg{ opacity:1; }
 
 .filters__price{ padding-top:2px; }
@@ -901,13 +901,13 @@
   color: var(--champagne, #E3D5BC);
   font-family: var(--sans);
   font-size:8px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.12em;
   text-transform:uppercase;
   border-radius:3px;
 }
-.pcard__badge--sale{ background:#C0392B; color:#fff; font-weight:700; }
-.pcard__badge--low{ background:#D9A441; color:#1C1611; font-weight:600; }
+.pcard__badge--sale{ background:#C0392B; color:#fff; font-weight:500; }
+.pcard__badge--low{ background:#D9A441; color:#1C1611; font-weight:400; }
 .pcard__badge--out{ background:#3A2F27; color:#fff; }
 .pcard__badges{ position:absolute; top:7px; left:7px; z-index:2; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
 .pcard__badges .pcard__badge{ position:static; }
@@ -927,7 +927,7 @@
   cursor:pointer;
   font-family: var(--serif, var(--sans));
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.22em;
   text-transform:uppercase;
   opacity:0;
@@ -966,7 +966,7 @@
 .pcard__name{
   margin:0 0 4px;
   font-family: var(--serif);
-  font-weight:500;
+  font-weight:400;
   font-size:13.5px;
   line-height:1.28;
   color: var(--ink-900);
@@ -989,7 +989,7 @@
   margin:0;
   font-family: var(--sans);
   font-size:12px;
-  font-weight:500;
+  font-weight:400;
   color: var(--ink-900);
   letter-spacing:.01em;
 }
@@ -1113,7 +1113,7 @@
   margin:0;
   font-family: var(--serif);
   font-size:20px;
-  font-weight:500;
+  font-weight:400;
   color: var(--ink-900);
 }
 .sheet__close{
@@ -1136,7 +1136,7 @@
   margin:0 0 12px;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.14em;
   text-transform:uppercase;
 }
@@ -1154,7 +1154,7 @@
   stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
   opacity:0;
 }
-.sheet .filters__cats li.is-active a{ color: #7A6040; font-weight:500; }
+.sheet .filters__cats li.is-active a{ color: #7A6040; font-weight:400; }
 .sheet .filters__cats li.is-active a svg{ opacity:1; }
 
 .sheet .filters__range{ width:100%; accent-color: var(--gold-deep); margin-bottom:8px; }
@@ -1179,7 +1179,7 @@
   padding:13px;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.12em;
   text-transform:uppercase;
   cursor:pointer;
@@ -1210,7 +1210,7 @@
   color: var(--ink-600);
   cursor:pointer;
 }
-.sheet__sort-list button.is-active{ color: var(--gold-deep); font-weight:500; }
+.sheet__sort-list button.is-active{ color: var(--gold-deep); font-weight:400; }
 
 @media (min-width: 1024px){
   .sheet{ display:none; } /* desktop uses sidebar + inline sort-pop */

@@ -1,0 +1,35 @@
+/* Luxe layer (every public page): thin lettering, one button motion, categories that move with the scroll */
+h1,h2,h3,h4,.headline{ font-weight:300 !important; }
+strong,b{ font-weight:500; }
+html[dir="rtl"] :is(h1,h2,h3,h4,.headline){ font-weight:400 !important; }
+svg{ stroke-linecap:round; }
+
+/* ---------- buttons: sharp hairline frame; colour grows from where the pointer is (or the finger lands) ---------- */
+.lx-btn{ --x:50%; --y:50%; --lx-fill:#C9B48A; --lx-ink:#1C1611; position:relative; isolation:isolate; overflow:hidden; border-radius:1px !important; font-weight:300 !important; -webkit-tap-highlight-color:transparent;
+  transition: color .45s cubic-bezier(.65,0,.35,1), border-color .45s, transform .35s cubic-bezier(.22,.61,.36,1) !important; }
+html[dir="rtl"] .lx-btn{ font-weight:400 !important; }
+.lx-btn > span.lx-wipe{ display:block; margin:0; padding:0; border:0; min-width:0; height:auto; opacity:1; position:absolute; left:var(--x); top:var(--y); width:240%; aspect-ratio:1; border-radius:50%; background:var(--lx-fill); translate:-50% -50%; scale:0; z-index:-1; pointer-events:none; transition:scale .6s cubic-bezier(.65,0,.35,1); }
+.lx-btn:is(.is-fill,:focus-visible){ color:var(--lx-ink) !important; border-color:var(--lx-fill) !important; }
+.lx-btn:is(.is-fill,:focus-visible) > span.lx-wipe{ scale:1; }
+.lx-btn:is(.is-fill,:focus-visible) *{ color:inherit; }
+.lx-btn:is(.is-fill,:focus-visible) svg{ color:var(--lx-ink) !important; stroke:var(--lx-ink) !important; opacity:1; }
+.lx-btn svg{ transition:translate .45s cubic-bezier(.65,0,.35,1); }
+.lx-btn.is-fill svg:last-of-type{ translate:4px 0; }
+.lx-btn:disabled > .lx-wipe{ display:none; }
+/* light surfaces fill dark, dark buttons fill gold */
+.lx-btn.lx-light{ --lx-fill:#1C1611; --lx-ink:#F6F1E8; }
+
+/* ---------- categories: each tile rises, straightens and opens its picture as you scroll (--p: 0 → 1) ---------- */
+.lx-cats .cat{ --p:0; --q:0; --dx:0px; --rot:0deg; transition:box-shadow .7s !important;
+  transform: translate3d(calc(var(--dx) * (1 - var(--p))), calc(70px * (1 - var(--p))), 0) rotate(calc(var(--rot) * (1 - var(--p)))) scale(calc(.86 + .14 * var(--p))) !important;
+  opacity: calc(.15 + .85 * var(--p)) !important; }
+.lx-cats .cat__media{ clip-path: inset(calc(24% * (1 - var(--p))) calc(18% * (1 - var(--p))) round 2px); }
+.lx-cats .cat__media img{ translate:0 calc(var(--q) * -7%); scale:1.16; }
+.lx-cats .cat::before{ clip-path: inset(0 calc(50% * (1 - var(--p)))); }
+.lx-cats .cat__name, .lx-cats .cat__no{ translate:0 calc(18px * (1 - var(--p))); opacity:var(--p); }
+.lx-cats .cats__rows .cat{ border-radius:2px; }
+.lx-cats .cats__rows .cat::before{ border-radius:0; }
+.lx-cats .cats__bg img{ scale:calc(1.2 - .2 * var(--hp, 1)); }
+
+/* hero button: readable over the moving film */
+.hero .cta.lx-btn{ border:1px solid rgba(227,213,188,.75); background:rgba(23,18,14,.34); font-size:10px; min-width:196px; padding:15px 20px; }

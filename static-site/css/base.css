@@ -50,7 +50,7 @@ html[dir="rtl"] .headline,
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
 html[dir="rtl"] h3{
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
 }
 /* uppercase tracking (kickers, nav labels) reads as awkward gaps
@@ -429,7 +429,7 @@ a{ color:inherit; text-decoration:none; }
 .lang-btn__label{
   font-family: var(--sans);
   font-size:9.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.04em;
   white-space:nowrap;
 }
@@ -962,7 +962,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   white-space:nowrap;
   font-family: var(--serif);
   font-style:italic;
-  font-weight:500;
+  font-weight:400;
   font-size:13px;
   letter-spacing:.05em;
   color: rgba(246,241,232,.88);
@@ -995,7 +995,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   display:inline-flex;
   margin:0 .22em;
   font-style:normal;
-  font-weight:600;
+  font-weight:400;
   color: var(--champagne, #E3D5BC);
   animation: promoGlow 3.2s ease-in-out infinite;
 }
@@ -1124,7 +1124,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   padding-bottom:11px;
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.22em;
   text-transform:uppercase;
   color: var(--ink-900);
@@ -1165,7 +1165,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color:#221B12;
   font-family: var(--sans);
   font-size:9.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
   white-space:nowrap;
@@ -1193,7 +1193,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color: var(--gold-pale);
   font-family: var(--sans);
   font-size:9.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.22em;
   text-transform:uppercase;
   white-space:nowrap;
@@ -1232,7 +1232,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color: #FBF6EC;
   font-family: var(--sans);
   font-size:10px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
   white-space:nowrap;
@@ -1387,7 +1387,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   gap:12px;
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.22em;
   text-transform:uppercase;
   color: rgba(243,233,221,.75);
@@ -1415,14 +1415,14 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 }
 .sale-banner__pct{
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size: clamp(15px, 4.6vw, 26px);
   letter-spacing:.01em;
   white-space:nowrap;
 }
 .sale-banner__pct b{
   color:#D9AE63;
-  font-weight:700;
+  font-weight:500;
 }
 .sale-banner__btn{
   margin-top:4px;
@@ -1434,7 +1434,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color:#F3E9DD;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.14em;
   text-transform:uppercase;
   transition: background .3s var(--ease), border-color .3s var(--ease);
@@ -1598,7 +1598,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   border-radius:999px;
   font-family: var(--sans);
   font-size:8.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
   color: var(--gold-deep);
@@ -1629,7 +1629,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0 0 18px;
   font-family: var(--sans);
   font-size:13px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.06em;
   color: var(--ink-900);
 }
@@ -1743,7 +1743,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0 0 6px;
   font-family: var(--sans);
   font-size:8px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
   color: var(--ink-400);
@@ -1753,7 +1753,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0;
   font-family: var(--sans);
   font-size:11.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.04em;
   color: var(--ink-900);
 }
@@ -1774,7 +1774,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color: var(--gold, #C9B48A);
   font-family: var(--serif, var(--sans));
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.22em;
   text-transform:uppercase;
   opacity:0;
@@ -2411,7 +2411,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0 0 12px;
   font-family: var(--sans);
   font-size: clamp(8px, 2.3vw, 10px);
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.16em;
   line-height:1.5;
   text-transform:uppercase;
@@ -2526,7 +2526,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color:#221B12;
   font-family: var(--sans);
   font-size:9px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.16em;
   text-transform:uppercase;
   white-space:nowrap;
@@ -2950,7 +2950,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0 0 10px;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.26em;
   text-transform:uppercase;
   color: var(--ink-900);
@@ -3120,7 +3120,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .fvisit__label{
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
   color: rgba(150,116,72,.95);
@@ -3128,7 +3128,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .fvisit__addr{
   font-family: var(--serif, var(--sans));
   font-size:15px;
-  font-weight:500;
+  font-weight:400;
   color: var(--ink-900);
   letter-spacing:.01em;
 }
@@ -3139,7 +3139,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   gap:7px;
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.14em;
   text-transform:uppercase;
   color: var(--ink-600);
@@ -3215,7 +3215,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0 0 6px;
   font-family: var(--sans);
   font-size: clamp(8.5px, 2.4vw, 10px);
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.16em;
   line-height:1.5;
   text-transform:uppercase;
@@ -3291,7 +3291,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   flex:none;
   font-family: var(--sans);
   font-size: 11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.08em;
   text-transform:uppercase;
   color: rgba(92,68,35,.75);
@@ -3304,7 +3304,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   text-decoration:none;
   font-family: "Dancing Script", "Segoe Script", cursive;
   font-size: clamp(23px, 6.4vw, 28px);
-  font-weight:700;
+  font-weight:500;
   letter-spacing:.02em;
   line-height:1.25;
   padding: 0 2px 3px;
@@ -3638,7 +3638,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   border-radius: 3px;
   font-family: var(--serif);
   font-size:14.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.06em;
   text-transform:uppercase;
   color: var(--ink-900, #2B2318);
@@ -3669,7 +3669,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   width:26px;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.04em;
   color: rgba(43,35,24,.42);
   transition: color .4s var(--ease);
@@ -3851,7 +3851,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   flex:1 1 auto;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.14em;
   text-transform:uppercase;
   color: rgba(43,35,24,.55);
@@ -3876,7 +3876,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   background:transparent;
   font-family: var(--sans);
   font-size:10px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.06em;
   color: rgba(43,35,24,.55);
   transition: background-color .35s var(--ease), color .35s var(--ease), transform .25s var(--ease), box-shadow .35s var(--ease);
@@ -3926,7 +3926,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .sm__credit-label{
   flex:none;
   font-size:11px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.08em;
   text-transform:uppercase;
   color: rgba(92,68,35,.75);
@@ -3936,7 +3936,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   display:inline-block;
   font-family: "Dancing Script", "Segoe Script", cursive;
   font-size:25px;
-  font-weight:700;
+  font-weight:500;
   letter-spacing:.02em;
   line-height:1.25;
   padding: 0 2px 3px;
@@ -4105,7 +4105,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   gap:8px;
   margin:6px 0 0;
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size: clamp(26px, 7.4vw, 32px);
   letter-spacing:.04em;
   text-transform:uppercase;
@@ -4188,7 +4188,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0 0 12px;
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.2em;
   text-transform:uppercase;
   color: var(--ink-900);
@@ -4222,7 +4222,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   border-radius:3px;
   font-family: var(--sans);
   font-size:11px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.14em;
   text-transform:uppercase;
   overflow:hidden;
@@ -4326,7 +4326,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   line-height:1.5;
   color: var(--ink-600);
 }
-.ship__text strong{ color: var(--ink-900); font-weight:600; }
+.ship__text strong{ color: var(--ink-900); font-weight:400; }
 .ship__goal{
   flex:none;
   text-align:right;
@@ -4341,7 +4341,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .ship__goal strong{
   display:block;
   font-size:11px;
-  font-weight:700;
+  font-weight:500;
   letter-spacing:.02em;
   text-transform:none;
   color: var(--ink-900);
@@ -4423,7 +4423,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .citem__name{
   margin:0;
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size:13px;
   letter-spacing:.03em;
   text-transform:uppercase;
@@ -4470,7 +4470,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   margin:0;
   font-family: var(--sans);
   font-size:12.5px;
-  font-weight:700;
+  font-weight:500;
   color: var(--ink-900);
 }
 
@@ -4505,7 +4505,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   text-align:center;
   font-family: var(--sans);
   font-size:11.5px;
-  font-weight:600;
+  font-weight:400;
   color: var(--ink-900);
 }
 
@@ -4553,7 +4553,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   flex:1 1 auto;
   font-family: var(--sans);
   font-size:11.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.1em;
   text-transform:uppercase;
   color: var(--ink-900);
@@ -4606,7 +4606,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   color:#FBF6EC;
   font-family: var(--sans);
   font-size:10px;
-  font-weight:700;
+  font-weight:500;
   letter-spacing:.1em;
   text-transform:uppercase;
   transition: background-color .35s var(--ease), transform .3s var(--ease);
@@ -4649,7 +4649,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 }
 .summary__total > span{
   font-size:14px;
-  font-weight:700;
+  font-weight:500;
   letter-spacing:.02em;
   text-transform:uppercase;
   color: var(--ink-900);
@@ -4665,7 +4665,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 }
 .summary__total strong{
   font-size:16px;
-  font-weight:700;
+  font-weight:500;
   color: var(--ink-900);
 }
 
@@ -4701,7 +4701,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .dw-trust li span:last-child{
   font-family: var(--sans);
   font-size:8.5px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.06em;
   line-height:1.4;
   text-transform:uppercase;
@@ -4785,7 +4785,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   background: rgba(169,138,92,.06);
   font-family: var(--sans);
   font-size:10.5px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.03em;
   color: var(--ink-600);
   transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .3s var(--ease);
@@ -4830,7 +4830,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .cats-row__item span{
   font-family: var(--sans);
   font-size:9px;
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.03em;
   line-height:1.3;
   color: var(--ink-600);
@@ -4901,7 +4901,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .sresult__name{
   margin:0;
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size:12.5px;
   letter-spacing:.03em;
   text-transform:uppercase;
@@ -4911,7 +4911,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
   flex:none;
   font-family: var(--sans);
   font-size:12px;
-  font-weight:700;
+  font-weight:500;
   color: var(--ink-900);
 }
 .sresult__variant{
@@ -5015,7 +5015,7 @@ html[dir="rtl"] .lang-btn__label{ font-family: "Tajawal", sans-serif; letter-spa
 .dw-help__copy h3{
   margin:0 0 6px;
   font-family: var(--serif);
-  font-weight:600;
+  font-weight:400;
   font-size:15.5px;
   letter-spacing:.01em;
   line-height:1.35;
