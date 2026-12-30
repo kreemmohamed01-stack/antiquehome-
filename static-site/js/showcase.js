@@ -23,6 +23,12 @@
       });
     };
     const kick = () => { raf ||= requestAnimationFrame(paint); };
+    // tapping a piece opens its page (the heart, the button and the name keep their own jobs)
+    row.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, .gal__meta .arr3d__add")) return;
+      const card = e.target.closest(".arr3d__card");
+      if (card) location.href = card.dataset.href;
+    });
     row.addEventListener("scroll", kick, { passive: true });
     addEventListener("resize", kick);
     stage.querySelector(".gal__nav").addEventListener("click", (e) => {

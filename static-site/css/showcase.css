@@ -18,3 +18,4 @@ html[dir="rtl"] .gal__line i{ transform-origin:100% 50%; }
 html[dir="rtl"] .gal__nav button{ transform:scaleX(-1); }
 .gal .arr3d__frame, .gal .arr3d__no, .gal .arr3d__shade{ display:none; }
 @media (max-width:767px){ .gal__nav button{ display:none; } .gal__nav{ padding:0 78px; } }
+.gal .arr3d__card{ cursor:pointer; }
