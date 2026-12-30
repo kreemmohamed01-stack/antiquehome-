@@ -630,7 +630,8 @@
       });
 
       try {
-        if (localStorage.getItem(STORAGE_KEY) === "1") play();
+        // the button is hidden, so music must never start by itself
+        localStorage.removeItem(STORAGE_KEY);
       } catch {}
     })();
 
