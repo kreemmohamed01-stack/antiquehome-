@@ -445,7 +445,7 @@
             <option value="archived" ${p.status === "archived" ? "selected" : ""}>Archived</option>
           </select>
         </div>
-        <p class="admin__hint">If Color Options above have their own stock counts, this number is added up from them automatically.</p>
+        <p class="admin__hint">One size: this number is its stock. Several sizes: this number is their total.</p>
       </div>
 
       <div class="admin__formSection">
@@ -708,6 +708,23 @@
       }
     }
     renderSizes();
+
+    // Same stock rule as the server, shown while typing: one size shares the
+    // "Stock Quantity" number, several sizes add up to it.
+    function evenStock(fromSize) {
+      const main = document.getElementById("f_stock");
+      main.readOnly = variants.length > 1;
+      if (variants.length > 1) main.value = variants.reduce((s, v) => s + (Number(v.stock) || 0), 0);
+      else if (variants.length === 1) {
+        const inp = document.querySelector('[data-size-stock="0"]');
+        if (fromSize) main.value = variants[0].stock;
+        else { variants[0].stock = Number(main.value) || 0; if (inp) inp.value = variants[0].stock; }
+      }
+    }
+    document.getElementById("f_stock").addEventListener("input", () => evenStock(false));
+    document.getElementById("sizeList").addEventListener("input", (e) => { if (e.target.matches("[data-size-stock]")) evenStock(true); });
+    document.getElementById("sizeList").addEventListener("click", (e) => { if (e.target.closest("[data-remove-size]")) evenStock(false); });
+    evenStock(false);
 
     // Sale price <-> discount % stay in sync; typing either one turns the sale on.
     (function wireSale() {

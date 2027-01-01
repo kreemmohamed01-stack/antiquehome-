@@ -2,6 +2,7 @@ const { cdnCache, purgeOnWrite } = require("./_cdn.js");
 const { pingIndexNow } = require("./_seo.js");
 const { sql, edgeCache, getSiteSale } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
+const { withStock } = require("./_stock.js");
 
 function slugify(name) {
   return name.toLowerCase().trim()
@@ -42,6 +43,13 @@ async function readBody(req) {
   return body || {};
 }
 
+// a saved product is stored already following the stock rule
+function evenStock(b) {
+  const p = withStock({ stock_qty: Number(b.stockQty) || 0, variants: b.variants });
+  b.stockQty = p.stock_qty;
+  b.variants = p.variants;
+}
+
 module.exports = purgeOnWrite(async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -59,7 +67,7 @@ module.exports = purgeOnWrite(async (req, res) => {
         const rows = slugs.length
           ? await sql`SELECT slug, stock_qty, variants FROM products WHERE slug = ANY(${slugs}) AND status = 'active'`
           : [];
-        res.status(200).json(rows.map((p) => ({
+        res.status(200).json(rows.map(withStock).map((p) => ({
           slug: p.slug,
           stock_qty: Number(p.stock_qty) || 0,
           variants: (p.variants || []).map((v) => ({ label: v.label, stock: Number(v.stock) || 0 })),
@@ -70,13 +78,13 @@ module.exports = purgeOnWrite(async (req, res) => {
       if (slug) {
         const rows = await sql`SELECT * FROM products WHERE slug = ${slug}`;
         if (!rows.length) { res.status(404).json({ error: "Not found" }); return; }
-        res.status(200).json(rows[0]);
+        res.status(200).json(withStock(rows[0]));
         return;
       }
       if (id) {
         const rows = await sql`SELECT * FROM products WHERE id = ${Number(id)}`;
         if (!rows.length) { res.status(404).json({ error: "Not found" }); return; }
-        res.status(200).json(rows[0]);
+        res.status(200).json(withStock(rows[0]));
         return;
       }
 
@@ -168,6 +176,7 @@ module.exports = purgeOnWrite(async (req, res) => {
           ORDER BY p.created_at DESC
         `;
       }
+      rows = rows.map(withStock);
       // view=shop -> the shop grid only shows each card's first photo and
       // never the description, so those are trimmed (about 4x smaller).
       if (req.query.view === "shop") {
@@ -184,6 +193,7 @@ module.exports = purgeOnWrite(async (req, res) => {
 
     if (req.method === "POST") {
       const b = await readBody(req);
+      evenStock(b);
       const name = String(b.name || "").trim();
       if (!name) { res.status(400).json({ error: "Name is required." }); return; }
 
@@ -264,6 +274,7 @@ module.exports = purgeOnWrite(async (req, res) => {
       const pid = Number(req.query.id);
       if (!pid) { res.status(400).json({ error: "Missing id" }); return; }
       const b = await readBody(req);
+      evenStock(b);
       const name = String(b.name || "").trim();
       let slug = String(b.slug || "").trim();
       if (!name || !slug) { res.status(400).json({ error: "Name and slug are required." }); return; }

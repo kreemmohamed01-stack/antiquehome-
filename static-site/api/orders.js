@@ -1,6 +1,7 @@
 const { purgeOnWrite } = require("./_cdn.js");
 const { sql, effectiveSalePercent, priceWithSale, getSiteSale } = require("./_db.js");
 const { getValidSession } = require("./_auth.js");
+const { withStock } = require("./_stock.js");
 
 async function readBody(req) {
   let body = req.body;
@@ -28,14 +29,17 @@ async function priceOrder(body) {
   });
   const slugs = [...new Set(lines.map((l) => l.slug))];
   const products = await sql`SELECT * FROM products WHERE slug = ANY(${slugs}) AND status = 'active'`;
-  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const bySlug = new Map(products.map((p) => [p.slug, withStock(p)]));
   const siteSale = await getSiteSale();
 
   const items = [];
   for (const l of lines) {
     const p = bySlug.get(l.slug);
     if (!p || l.qty > 100) return null;
-    const variant = l.rest.length ? (p.variants || []).find((v) => v.label === l.rest[0]) : null;
+    const sizes = p.variants || [];
+    let variant = l.rest.length ? sizes.find((v) => v.label === l.rest[0]) : null;
+    // several sizes but none named: count it against one that has stock
+    if (!variant && sizes.length > 1) variant = sizes.find((v) => Number(v.stock) >= l.qty) || sizes[0];
     const colorName = l.rest.find((x) => (p.color_options || []).some((c) => c.name === x)) || null;
     const base = variant ? Number(variant.price) : Number(p.price);
     const pct = effectiveSalePercent(p, siteSale);
@@ -141,9 +145,20 @@ function stockLines(items) {
 // so two shoppers buying the last piece at once can't both get it.
 async function adjustStock(line, delta, onlyIfAvailable) {
   const need = -delta;
+  // one size: "Stock Quantity" is the count, and the size is kept equal to it
+  const one = await sql`
+    UPDATE products SET
+      stock_qty = GREATEST(0, stock_qty + ${delta}),
+      variants = jsonb_set(variants, '{0,stock}', to_jsonb(GREATEST(0, stock_qty + ${delta})))
+    WHERE id = ${line.productId}
+      AND CASE WHEN jsonb_typeof(variants) = 'array' THEN jsonb_array_length(variants) = 1 ELSE false END
+      AND (NOT ${onlyIfAvailable} OR stock_qty >= ${need})
+    RETURNING id`;
+  if (one.length) return true;
   if (!line.variantLabel) {
     const rows = onlyIfAvailable
-      ? await sql`UPDATE products SET stock_qty = stock_qty + ${delta} WHERE id = ${line.productId} AND stock_qty >= ${need} RETURNING id`
+      ? await sql`UPDATE products SET stock_qty = stock_qty + ${delta} WHERE id = ${line.productId} AND stock_qty >= ${need}
+          AND CASE WHEN jsonb_typeof(variants) = 'array' THEN jsonb_array_length(variants) <> 1 ELSE true END RETURNING id`
       : await sql`UPDATE products SET stock_qty = GREATEST(0, stock_qty + ${delta}) WHERE id = ${line.productId} RETURNING id`;
     return rows.length > 0;
   }
@@ -157,6 +172,7 @@ async function adjustStock(line, delta, onlyIfAvailable) {
       ),
       stock_qty = GREATEST(0, stock_qty + ${delta})
     WHERE id = ${line.productId}
+      AND jsonb_array_length(variants) > 1
       AND (NOT ${onlyIfAvailable} OR EXISTS (
         SELECT 1 FROM jsonb_array_elements(variants) e
         WHERE e->>'label' = ${line.variantLabel} AND COALESCE((e->>'stock')::numeric, 0) >= ${need}))

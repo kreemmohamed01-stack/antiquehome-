@@ -10,6 +10,7 @@ const fs = require("fs");
 const path = require("path");
 const { cdnCache } = require("./_cdn.js");
 const { sql } = require("./_db.js");
+const { withStock } = require("./_stock.js");
 const { SITE_URL } = require("./_seo.js");
 
 let template = null;
@@ -49,7 +50,7 @@ module.exports = async (req, res, slugParam) => {
       const rows = await sql`SELECT p.*, c.name AS category_name FROM products p
         LEFT JOIN categories c ON c.id = p.category_id
         WHERE p.slug = ${slug} AND p.status = 'active' LIMIT 1`;
-      product = rows[0] || null;
+      product = withStock(rows[0] || null);
     } catch (e) {
       product = null;
     }
